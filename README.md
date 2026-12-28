@@ -2,7 +2,7 @@
 
 **Haibo Lu** · Shanghai Institute of Technology
 
-[Read the paper (31 pages)](paper/crossings.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25721392) · [LaTeX source](paper/crossings.tex) · [Reproduction programs](reproduce/)
+[Read the paper (31 pages)](paper/crossings.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25721392) · [Hexagon preprint](https://hexagonmath.org/2612.10487v1) · [LaTeX source](paper/crossings.tex) · [Reproduction programs](reproduce/)
 
 ## The question
 
