@@ -2,7 +2,7 @@
 
 **Haibo Lu** · Shanghai Institute of Technology
 
-[Read the paper (31 pages)](paper/crossings.pdf) · [LaTeX source](paper/crossings.tex) · [Reproduction programs](reproduce/)
+[Read the paper (31 pages)](paper/crossings.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25721392) · [LaTeX source](paper/crossings.tex) · [Reproduction programs](reproduce/)
 
 ## The question
 
@@ -29,10 +29,10 @@ S_j(x,t)=\int_t^x\sum_{i=1}^j\alpha_i(A(u))\,du,
 d=\varepsilon^{\theta_m(s)}.
 $$
 
-Here $\theta_1(s)=\min\{s,1\}$ and, for $2\leq m\leq n$,
+Here $\theta_1(s)=\min\lbrace s,1\rbrace$ and, for $2\leq m\leq n$,
 
 $$
-\theta_m(s)=\min\left\{\frac{s}{m+s},\frac1m\right\}.
+\theta_m(s)=\min\left\lbrace\frac{s}{m+s},\frac{1}{m}\right\rbrace.
 $$
 
 **Theorem 1.1** proves that, for all sufficiently small $\varepsilon$, simultaneously on every subinterval and for every exterior degree $1\leq j\leq n$,
