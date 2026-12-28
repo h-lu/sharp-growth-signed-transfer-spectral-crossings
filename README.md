@@ -62,7 +62,7 @@ $$
 \qquad v\ne0,
 $$
 
-where $Y(x)$ is the signed prediction and $\widehat Q(x)$ is the measured-row loss factor defined in equation (6.3). The smallness conditions needed for stronger relative vector and singular-value ordering conclusions are stated separately.
+where $Y(x)$ is the signed prediction and $\widehat Q(x)$ is the measured-row loss factor defined in equation (6.2). The smallness conditions needed for stronger relative vector and singular-value ordering conclusions are stated separately.
 
 **Sections 5–7.** The first-return bounds require the indicated earlier exclusion and radial contact assumptions. Coupled examples show that every exterior norm can attain its predicted leading growth while one fixed input has superexponentially small projections onto several expanding groups along a sequence. The three vector diagrams explain regrouping, terminal volumes and competing returns.
 
