@@ -1,0 +1,33 @@
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+    comp/.style={very thick,<->,>=Latex,deepblue},
+    regroup/.style={very thick,<->,>=Latex,burnt,dashed}]
+\node at (1.45,1.55) {left endpoint};
+\node at (7.15,1.55) {end of old cell};
+\node at (12.55,1.55) {start of new cell};
+\node (B) at (1.45,0) {$\|J^{\rm old}_{B}v\|$};
+\node (Z) at (7.15,.72) {$\|J^{\rm old}_{B+\zeta(A_1-B)}v\|$};
+\node (A) at (7.15,-.65) {$\|J^{\rm old}_{A_1}v\|$};
+\node (N) at (12.55,-.65) {$\|J^{\rm new}_{A_1}v\|$};
+\draw[comp] ($(B.east)+(0,.09)$) -- node[above,sloped,text=black] {$\zeta$} (Z.west);
+\draw[comp] ($(B.east)-(0,.09)$) -- node[below,sloped,text=black] {$1$} (A.west);
+\draw[regroup] (A.east) -- node[above,text=black] {same matrix} (N.west);
+\node[align=center] at (1.55,-1.93) {Contours in the special\\case $B=A_1$};
+\begin{scope}[shift={(7.15,-1.93)}]
+ \foreach \x in {-.51,.51}{
+  \draw[deepblue,thick] (\x,0) circle[radius=.39];
+  \fill (\x,0) circle[radius=1.7pt];
+ }
+\end{scope}
+\begin{scope}[shift={(12.55,-1.93)}]
+ \pgfmathsetmacro{\anglecut}{acos(.51/.62)}
+ \draw[burnt,thick,dashed] (-.51,0) ++(\anglecut:.62)
+  arc[start angle=\anglecut,end angle=360-\anglecut,radius=.62]
+  arc[start angle=180+\anglecut,end angle=540-\anglecut,radius=.62];
+ \foreach \x in {-.51,.51}{\fill (\x,0) circle[radius=1.7pt];}
+\end{scope}
+\end{tikzpicture}
+\caption{Variation (solid) and regrouping (dashed) at a cut.}
+\label{fig:cut}
+\end{figure}

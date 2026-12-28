@@ -1,0 +1,173 @@
+\section{One expansion for the entire passage}\label{sec:expansion}
+
+An expansion about a constant matrix is useful over a short
+interval. Multiplying separately truncated matrices, however,
+can obscure the size of the error after a cancellation. We use
+one complex parameter on all intervals and estimate the analytic
+family before extracting its coefficients.
+
+\subsection{Truncation on a common partition}
+The same background will be used for all subintervals $[t,x]$.
+Either endpoint may fall inside a cell.
+
+\begin{construction}\label{con:poly}
+For a finite partition of $[a,b]$, let $B$ be constant on each
+cell, equal to $A$ at the left endpoint, and put $F=A-B$.
+Write $U^{(\zeta)}$ for the transfer of $B+\zeta F$, $\zeta\in\C$.
+In particular $U^{(1)}=U$ and $U^{(0)}$ is a time-ordered product of
+matrix exponentials. For $1\le j\le n$ and $N\ge0$ put
+\begin{equation}\label{eq:taylor}
+ T_{j,N}(x,t)=\sum_{k=0}^N[\zeta^k]\,\wed j U^{(\zeta)}(x,t),
+\end{equation}
+where $[\zeta^k]$ denotes the Taylor coefficient at zero.
+\end{construction}
+
+For fixed $j$ these coefficients are the iterated integrals
+\begin{equation}\label{eq:iterate}
+ W_0=\wed j U^{(0)},\qquad
+ W_{k+1}(x,t)=\frac1\eps\int_t^x
+ W_0(x,u) F(u)^{[j]} W_k(u,t)\dd u .
+\end{equation}
+Here $F^{[j]}$ sends $v_1\wedge\cdots\wedge v_j$ to the sum of
+the $j$ wedges obtained by replacing one $v_i$ by $Fv_i$.
+Indeed, differentiating a wedge of solutions gives this additive
+compound in the generator. Variation of constants gives
+\eqref{eq:iterate}, with
+$\|\zeta^k W_k\|\le e^{CL/\eps}(C|\zeta|L/\eps)^k/k!$
+by the volume of the ordered simplex. This proves convergence on
+compact subsets of $\C$ for fixed $\eps$, as in the Peano--Baker
+series \cite[Theorem~1]{Baake}. The degree in \eqref{eq:taylor}
+counts all insertions along the passage. In general
+$T_{j,N}\ne\wed j T_{1,N}$.
+
+We use the frozen rates of $A$ itself throughout the disk of
+complex interpolation. This is the estimate from which we deduce
+both the upper bound in Theorem~\ref{thm:main} and the truncation
+orders.
+
+\begin{theorem}\label{thm:disk}
+Under \eqref{eq:class} there are $C,c_0,\eps_0>0$ depending
+only on $n,m,s,M,L,\rho$ with the following property.
+For $0<\eps<\eps_0$ one partition with at most $C d/\eps$
+cells for $m\ge2$ and at most $1+L/\eps$ cells for $m=1$
+suffices for all $1\le j\le n$, $a\le t\le x\le b$,
+$2\le R\le c_0/d$ and $|\zeta|\le R$. On this partition,
+\begin{align}
+ e^{-S_j(x,t)/\eps}\|\wed j U^{(\zeta)}(x,t)\|
+   &\le C d^{-j(m-1)} e^{C R d/\eps},\label{eq:disk}\\
+ e^{-S_j(x,t)/\eps}\|\wed j U(x,t)-T_{j,N}(x,t)\|
+   &\le C d^{-j(m-1)}e^{C R d/\eps}
+                       \frac{R^{-N}}{R-1} .\label{eq:tail}
+\end{align}
+\end{theorem}
+
+The partition and the proof of \eqref{eq:disk} are given in
+Section~\ref{sec:proof}. For \eqref{eq:tail}, apply Cauchy's
+formula on $|\zeta|=R$ and sum $\sum_{k>N}R^{-k}$. A fixed
+radius and the largest allowed radius give different uses of
+the expansion.
+
+\begin{corollary}\label{cor:degree}
+For any $K>0$ the left side of \eqref{eq:tail} is at most
+$e^{-Kd/\eps}$ for $N=\lceil C_K d/\eps\rceil$.
+The error is at most $e^{-K/\eps}$ for the larger degree
+\begin{equation}\label{eq:degree}
+ N=\left\lceil\frac{C_K}{\eps\log(1/\eps)}\right\rceil .
+\end{equation}
+Increasing $C_K$ if necessary, we have simultaneously on all
+the indicated intervals
+\begin{equation}\label{eq:relative}
+ \|T_{j,N}(x,t)v-(\wed j U(x,t))v\|
+   \le e^{-K/\eps}\|(\wed j U(x,t))v\|
+ \qquad(v\in\wed j\C^n).
+\end{equation}
+This includes multiple eigenvalues at either endpoint.
+\end{corollary}
+\begin{proof}
+At $R=2$ the logarithm of $C d^{-j(m-1)}e^{2Cd/\eps}$ in
+\eqref{eq:tail} is $O(d/\eps)$. Indeed, $\eps|\log d|=o(d)$
+for $m\ge2$, while for $m=1$ the algebraic factor
+$C d^{-j(m-1)}$ is constant. At $R=c_0/d$ use
+$\log R\sim\theta_m(s)\log(1/\eps)$. Finally,
+$|S_j|\le jML$ and backward integration gives
+$\|(\wed j U)^{-1}\|\le e^{jML/\eps}$. Using $K+2nML$ in place
+of $K$ for the normalized error in \eqref{eq:tail} at degree
+\eqref{eq:degree} gives \eqref{eq:relative}.
+\end{proof}
+
+For \eqref{eq:relative} alone there is a shorter argument.
+Put $\alpha=\min\{s,1\}$. For $m\ge2$ take a uniform mesh
+of step $\eps/d$, shortening the last cell if necessary.
+Since $\theta_m(s)\le\alpha/(1+\alpha)$, we have
+$\|F\|_\infty=O((\eps/d)^\alpha)=O(d)$. For $m=1$ a step
+of $\eps$ gives the same bound. Thus $B+\zeta F$ is bounded
+on $|\zeta|\le R=c_0/d$. Gronwall's inequality and Cauchy's
+formula bound the normalized tail by
+$e^{C/\eps}R^{-N}/(R-1)$, sufficient at degree \eqref{eq:degree}
+even after the inverse estimate. At $R=2$ the smaller degree
+$O(d/\eps)$ relies on the sharper bound \eqref{eq:disk}.
+
+A scalar path shows that the order in \eqref{eq:degree} is
+necessary for the left endpoint samples of Construction~\ref{con:poly}
+under the following mesh restriction. The degree counts insertions
+and gives no bound on the work or precision needed to evaluate
+and sum the integrals.
+
+\begin{proposition}\label{prop:degree}
+For $A=xI_m$ on $[0,1]$, $m\ge2$, on any partition with
+$O(d/\eps)$ cells and maximum length tending to zero, a normalized
+error in \eqref{eq:tail} at $(1,0)$ for $j=1$ of at most
+$e^{-K/\eps}$, $K>0$, requires $N\ge c_K/(\eps\log(1/\eps))$.
+\end{proposition}
+\begin{proof}
+For cell lengths $h_i$ let $p=\sum_i h_i^2/(2\eps)$.
+Then $\int_0^1 F(x)\dd x=\eps p I_m$ and the normalized error
+is exactly $e^{-p}\sum_{k>N} p^k/k!$. Cauchy--Schwarz gives
+$p\ge c/d$, whereas $\eps p\le\max_i h_i/2=o(1)$.
+The first omitted term is at least $e^{-p}/(N+1)!$ for small
+$\eps$. Thus $p+(N+1)\log(N+1)\ge K/\eps$, as required.
+\end{proof}
+
+\subsection{What a signed approximation determines}
+For a unit vector $v$, let $z=e^{-S(x,t)/\eps}U(x,t)v$ and define
+the loss relative to frozen growth by
+\begin{equation}\label{eq:loss}
+ \mathcal L(x,t;v)=-\eps\log\|z\|,\qquad
+ \eps\log\|U(x,t)v\|=S(x,t)-\mathcal L(x,t;v).
+\end{equation}
+By \eqref{eq:upper}, $\mathcal L\ge-Cd$. The loss can be of order
+one even when the matrix norm attains $e^{S/\eps}$. For a linear
+observation $D$, an error $\|\widehat z-z\|\le h$ gives
+\[
+ \big(\|D\widehat z\|-\|D\|h\big)_+
+ \le\|Dz\|\le\|D\widehat z\|+\|D\|h .
+\]
+If $\|D\widehat z\|>2\|D\|h$, the error in $\eps\log\|Dz\|$
+is at most $2\eps\|D\|h/\|D\widehat z\|$. An enclosure
+$[0,h_1]$ with $h_1>0$ decides neither vanishing nor nonvanishing.
+For an approximate input $\widehat v$ used with $T_{1,N}$, add
+$e^{-S/\eps}\|T_{1,N}\|\|\widehat v-v\|$ to the absolute error.
+With exact input, \eqref{eq:relative} gives error at most
+$2e^{-K/\eps}$ in the unit direction of the full image.
+
+Under $y=P(x)u$, with $P$ invertible and absolutely continuous,
+\begin{equation}\label{eq:frame}
+ \widetilde A=P^{-1}AP-\eps P^{-1}P',\qquad
+ U(x,t)=P(x)\widetilde U(x,t)P(t)^{-1}.
+\end{equation}
+Thus an error in $\widetilde U$ costs at most
+$\|P(x)\|\|P(t)^{-1}\|$ times its norm. The incoming vector in
+the new frame is $P(t)^{-1}v$, and the outgoing norm is
+$\|P(x)u\|$. For $h>0$, omitting the incoming factor with
+$P=\diag(\eps^h,1)$ and $v=e_1$ changes the scaled logarithm by
+$h\eps\log(1/\eps)$ in magnitude. With $P=\diag(e^{-h/\eps},1)$
+the change is $h$.
+
+The frozen sums depend on the generator used. If $P,P^{-1},P'$
+are bounded, the eigenvalues in the two frames can be paired
+within $C\eps^{1/m}$ by Lemma~\ref{lem:roots} applied to
+$P^{-1}AP$. Rapid rotation can change the leading integral.
+For $A=\diag(1,-1)$ and a rotation $P$ at speed $2/\eps$,
+$\widetilde A$ is similar pointwise to
+$A-2\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$,
+whose eigenvalues are purely imaginary.

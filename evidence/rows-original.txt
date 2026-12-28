@@ -1,0 +1,3 @@
+Exact projection, inverse and volume checks passed for block sizes (1, 2, 1)
+Exact projection, inverse and volume checks passed for block sizes (2, 1, 3)
+Exact projection, inverse and volume checks passed for block sizes (1, 2, 2, 1)

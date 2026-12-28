@@ -1,0 +1,110 @@
+% The three vector figures use TikZ only.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[protrusion=false]{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[unicode,hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+% Text extraction for the large Latin Modern mathematical delimiters.
+\ifdefined\pdfglyphtounicode
+  \newcommand{\maplargemath}[1]{%
+    \pdfglyphtounicode{parenleft#1}{0028}%
+    \pdfglyphtounicode{parenright#1}{0029}%
+    \pdfglyphtounicode{bracketleft#1}{005B}%
+    \pdfglyphtounicode{bracketright#1}{005D}%
+    \pdfglyphtounicode{ceilingleft#1}{2308}%
+    \pdfglyphtounicode{ceilingright#1}{2309}%
+    \pdfglyphtounicode{braceleft#1}{007B}%
+    \pdfglyphtounicode{braceright#1}{007D}%
+    \pdfglyphtounicode{radical#1}{221A}}
+  \maplargemath{big}\maplargemath{Big}
+  \maplargemath{bigg}\maplargemath{Bigg}
+  \pdfglyphtounicode{vextendsingle}{007C}
+  \pdfglyphtounicode{summationtext}{2211}
+  \pdfglyphtounicode{summationdisplay}{2211}
+  \pdfglyphtounicode{productdisplay}{220F}
+  \pdfglyphtounicode{integraltext}{222B}
+  \pdfglyphtounicode{integraldisplay}{222B}
+  \pdfglyphtounicode{logicalandtext}{22C0}
+  \pdfglyphtounicode{logicalanddisplay}{22C0}
+  \pdfglyphtounicode{hatwide}{0302}
+  \pdfglyphtounicode{tildewide}{0303}
+  \pdfglyphtounicode{tfm:msbm10/R}{211D}
+  \pdfglyphtounicode{tfm:msbm10/C}{2102}
+  \pdfglyphtounicode{tfm:msbm10/Z}{2124}
+\fi
+\hypersetup{pdftitle={Sharp growth bounds and signed transfer at spectral crossings},
+ pdfauthor={Haibo Lu},pdfsubject={Linear dynamics and entry--exit problems}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\sym}{Herm}
+\newcommand{\wed}[1]{\bigwedge\nolimits^{#1}}
+\newcommand{\step}[1]{\par\noindent\textbf{#1}\enspace}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\definecolor{deepblue}{HTML}{076AB4}
+\definecolor{burnt}{HTML}{B94410}
+\definecolor{teal}{HTML}{008371}
+\title{Sharp growth bounds and signed transfer\\ at spectral crossings}
+\author{Haibo Lu\\ \normalsize Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider $\eps y'=A(x)y$ on a bounded interval in arbitrary fixed
+dimension $n$. Let $U$ be the transfer matrix and $S_j$ the
+integrated sum of the $j$ largest real parts in the spectrum of
+$A(x)$. Assume $A$ is uniformly $C^s=C^{k,\beta}$, where
+$s=k+\beta$, $k\in\{0,1\}$ and $0<\beta\le1$. Each disk of a fixed
+radius contains at most $m$ eigenvalues counted with multiplicity,
+for an integer $2\le m\le n$.
+We prove $\eps\log\|\wed j U\|\le S_j+C\eps^{\min\{s/(m+s),1/m\}}$
+for $1\le j\le n$. For each $1\le j<n$ this order is sharp
+uniformly over the class, allowing $\eps$-dependent paths.
+Crossings need not be isolated. A signed expansion gives
+exponentially small relative error in the full output norm
+for each nonzero input. Volume tests justify
+recovery from terminal rows for separated groups. In coupled examples
+every exterior norm attains its predicted leading growth, yet one
+fixed input has superexponentially small output projections onto
+several expanding groups along a sequence $\eps\to0$.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/expansion}
+\input{sections/proof}
+\input{sections/rates}
+\input{sections/return}
+\input{sections/recovery}
+\input{sections/mergers}
+\appendix
+\input{sections/metrics}
+
+\section*{Declaration on the use of AI}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+
+\input{sections/references}
+\end{document}

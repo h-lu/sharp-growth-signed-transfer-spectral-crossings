@@ -1,0 +1,375 @@
+\section{Proof of the growth bound}\label{sec:proof}
+
+We prove Theorem~\ref{thm:disk} and the upper estimates in
+Theorem~\ref{thm:main}. For $m\ge2$ we work at spectral resolution
+$\eta=Rd$. A norm adapted to a single frozen matrix may cost
+$O(\eta^{1-m})$ in Euclidean coordinates. Paying this factor at
+every cut would introduce a logarithm in the error. We shall pay
+it only at the initial endpoint. Three properties suffice.
+
+First, in the adapted norm the generator is within $O(\eta)$ of
+a normal operator with the correct spectral counts. This controls
+all the volumes in the original dimension. Second, the norms
+on either side of each cut are comparable by a constant independent
+of $\eta$, even if different roots are grouped together. Third,
+within a cell the integrated relative variation of the norm is
+bounded. For $s\le1$ we keep the norm fixed on cells of length
+proportional to $\eps/d$. For $s>1$ we move it, using a scalar
+variation estimate for one coefficient of each local characteristic
+polynomial. The resulting number of cells is
+$O(d^{1-m}+d^{-m/s})$. Both terms are at most $d/\eps$
+if and only if $\eps\le d^m$ and $\eps\le d^{1+m/s}$.
+The smallest such $d$ is exactly \eqref{eq:d}.
+
+\subsection{Resolvent moments and volume growth}
+We first estimate the motion of a multiset of roots. The following
+argument also applies when $m=1$.
+
+\begin{lemma}\label{lem:roots}
+Let $\|B\|\le M$ and assume the disk condition in \eqref{eq:class}
+for $B$. Write $R_B(z)=(zI-B)^{-1}$. For sufficiently small $h>0$,
+\[
+ \dist(z,\spec B)\ge h\quad\Longrightarrow\quad
+ \|R_B(z)\|\le C h^{-m}.
+\]
+If $\|Y-B\|\le c h^m$ with $c$ sufficiently small, the roots of
+$B$ and $Y$ can be paired within $h$.
+\end{lemma}
+\begin{proof}
+For $|z|\le 2M+2$ the adjugate is bounded and at most $m$ factors
+of $\det(zI-B)$ can have modulus less than $\rho$. For larger
+$|z|$ use the Neumann series. Surround the roots of $B$ by the
+union of disks of a common radius between $h/(4n)$ and $h/(3n)$,
+avoiding tangencies and multiple intersections of distinct circles.
+The resolvent bound excludes roots of $B+t(Y-B)$ on the boundary
+for $0\le t\le1$. Each component retains its count and has
+diameter at most $2n\cdot h/(3n)<h$, so the roots can be paired
+within components.
+\end{proof}
+
+Fix $0<\eta\le\eta_0$ with $16n\eta_0<\min\{1,\rho\}$.
+Now take disks about the roots of $B$ of a common radius between
+$\eta$ and $2\eta$, with the same convention for intersections.
+For each component choose one root $z_i$ of $B$ in it and write
+$\Gamma_i$ for the oriented boundary, including any inner
+boundaries. Diameters and boundary lengths are at most $C\eta$.
+Let $\|Y\|\le M+1$ and suppose the roots of $Y$ are paired with
+those of $B$ within $\eta/4$. For each $v$ we form a Euclidean
+direct sum of moments and use its norm. Explicitly,
+\begin{equation}\label{eq:moments}
+ \begin{aligned}
+ J_Y v&=(J_{i,l}v)_{i,\,0\le l<n},\\
+ J_{i,l}v&=\frac{1}{2\pi\ii}\int_{\Gamma_i}
+ \left(\frac{z-z_i}{\eta}\right)^l R_Y(z)v\dd z
+ =\left(\frac{Y-z_i I}{\eta}\right)^l P_i(Y)v .
+ \end{aligned}
+\end{equation}
+Here $P_i(Y)=J_{i,0}$ is the spectral projection onto the sum of
+the generalized eigenspaces inside $\Gamma_i$. Both identities
+follow by integrating the finite Laurent series of the resolvent
+on each Jordan block. The contours and centres are suppressed in
+the notation $J_Y$.
+
+\begin{lemma}\label{lem:moments}
+The map \eqref{eq:moments} satisfies
+\begin{equation}\label{eq:equiv}
+ C^{-1}\|v\|\le\|J_Yv\|\le C\eta^{1-m}\|v\|.
+\end{equation}
+On $\ran J_Y$, $J_Y Y J_Y^{-1}=Z+O(\eta)$, where $Z$ acts as
+$z_i I$ on mutually orthogonal summands of dimensions
+$\operatorname{rank}P_i(Y)$. For each fixed $c>0$,
+\begin{equation}\label{eq:point}
+ \dist(z,\spec Y)\ge c\eta\quad\Longrightarrow\quad
+ \|R_Y(z)v\|\le C_c\eta^{-1}\|J_Yv\|.
+\end{equation}
+Any two admissible choices at the same $Y,\eta$ give uniformly
+equivalent norms.
+\end{lemma}
+\begin{proof}
+The zeroth moments sum to $v$. On the contours the factors in
+$\det(zI-Y)$ have modulus at least $3\eta/4$, and all but at most
+$m$ have modulus at least $\rho/2$ by pairing. The adjugate bound
+and integration over length $O(\eta)$ prove \eqref{eq:equiv}.
+
+The images of the spectral subspaces occupy disjoint summands
+in the target. On summand $i$ the action of $(Y-z_i I)/\eta$
+shifts the moments by one. Its eigenvalues on $\ran P_i(Y)$
+are bounded. Cayley--Hamilton on this subspace therefore expresses
+the moment of degree $n$ in terms of preceding moments with bounded
+coefficients. Hence the transported operator there is
+$z_i I+\eta E_i$ with $\|E_i\|\le C$. For
+$\lambda=(z-z_i)/\eta$, the inverse of $\lambda I-E_i$ is bounded
+when $\dist(\lambda,\spec E_i)\ge c$, by the adjugate for
+$|\lambda|\le 2C+1$ and a Neumann series otherwise. Applying
+$J_Y^{-1}$ on its range gives \eqref{eq:point}.
+Inserting \eqref{eq:point} for one choice into the contour integrals
+of the other proves the comparison, even for different groupings.
+\end{proof}
+
+Here is the volume estimate we will use on each cell. Suppose
+$J=J(x)$ satisfies \eqref{eq:equiv}, is absolutely continuous and
+$\|J'v\|\le w(x)\|Jv\|$. Suppose, on its range,
+\[
+ \|J(B+\zeta F)J^{-1}-Z\|\le C\eta
+\]
+for a normal $Z$ whose eigenvalues pair within $C\eta$ with those
+of $A(x)$. For $j$ independent solutions of the interpolated
+equation, let $X$ have their images under $J$ as columns. Then
+\begin{equation}\label{eq:volume}
+ \frac12\frac{\dd}{\dd x}\log\det(X^*X)
+ =\Re\tr((X^*X)^{-1}X^*X')
+ \le\frac{\sigma_j(A(x))+C\eta}{\eps}+j w(x).
+\end{equation}
+Indeed $X(X^*X)^{-1/2}$ has orthonormal columns. In an eigenbasis
+of $Z$, the real trace of its compression to these columns is
+a weighted sum of the real parts, with weights in $[0,1]$ summing
+to $j$. The norm bound on $J'J^{-1}$ suffices even if the range
+of $J$ moves. By \eqref{eq:equiv}, adding $E$ to the generator
+costs at most $C\eta^{1-m}\|E\|/\eps$ on the right of
+\eqref{eq:volume}.
+
+\subsection{Fixed norms for H\"older paths and simple spectra}
+Assume first $m\ge2$ and $0<s\le1$. Use cells of length
+$\lambda d^{m/s}=\lambda\eps/d$, shortening the last one as
+needed, with $\lambda>0$ sufficiently small. On each cell,
+$\|F\|\le M\lambda^s d^m$. Use $\eta=Rd\le\eta_0$ and the
+fixed map $J_B$. Lemma~\ref{lem:roots} pairs the roots of $A(x)$
+with those of $B$ within $\eta/4$. Also
+\[
+ \|J_B\zeta Fv\|\le C R d^m\eta^{1-m}\|J_B v\|
+             \le C\eta\|J_B v\|.
+\]
+Lemma~\ref{lem:moments} thus gives \eqref{eq:volume} with $w=0$.
+At the next cut $B_1$ differs from $B$ by at most $M\lambda^s d^m$.
+On the new contours $\dist(z,\spec B)\ge\eta/2$ and
+\[
+ R_{B_1}(z)v=(I-R_B(z)(B_1-B))^{-1}R_B(z)v .
+\]
+By Lemma~\ref{lem:roots} the inverse factor has norm at most two.
+Integrating \eqref{eq:point} there gives
+$\|J_{B_1}v\|\le C\|J_Bv\|$.
+
+For $m=1$ and any $s$ in \eqref{eq:class}, take cells of length
+$\eps$ up to a shorter last one. Use the norm
+$(\sum_i\|P_i(B)v\|^2)^{1/2}$ with the individual spectral
+projections. It is uniformly equivalent to the Euclidean norm,
+and $B$ is normal in it. Here $\|F\|\le Cd$.
+The projections at the next cut differ by $O(d)$ after pairing,
+by the resolvent identity on circles of radius $\rho/2$.
+Thus the norm changes by a factor at most $1+Cd$. We have
+\eqref{eq:volume} with $\eta=Rd$ and $w=0$ by
+Lemma~\ref{lem:roots}, and the product of all change factors
+is bounded by $\exp(Cd/\eps)$.
+\subsection{Fewer cuts for differentiable paths}
+For $1<s\le2$ and $m\ge2$, freezing according to the change of
+$A$ alone at scale $d^m$ can require too many cuts. We will instead
+allow changes of size $d^{m-1}$ and separately control the constant
+term of each centred characteristic polynomial. The following
+integral estimate includes the critical case $s=k/(k-1)$.
+
+\begin{lemma}\label{lem:variation}
+If the complex function $f$ has bounded $C^{1,s-1}$ norm on an
+interval of length at most $L$, then for $k\ge2$ and $0<d\le1$,
+\begin{equation}\label{eq:variation}
+ \int\frac{|f'(x)|}{d+|f(x)|^{1/k}}\dd x
+ \le C(1+d^{k-1-k/s}).
+\end{equation}
+\end{lemma}
+
+For real $f$ the root estimate of Ghisi and Gobbino
+\cite[Theorem~2.2]{GG} gives a uniform weak $L^{s/(s-1)}$
+bound for the derivative of $|f|^{1/s}$, hence an $L^1$ bound.
+This also yields \eqref{eq:variation}, since for bounded $u\ge0$
+we have $u^{1-1/s}/(d+u^{1/k})\le C(1+d^{k-1-k/s})$.
+We give a direct proof.
+
+\begin{proof}
+It suffices to sum the estimates for the real and imaginary parts.
+For real $f$, on a component of $\{f'\ne0\}$ of length $l$ with
+a stationary endpoint, the oscillation is at most $C l^s$. Changing
+variables to $f$ bounds the integral on that component by
+\[
+ C\min\{l^s/d,\ l^{s(1-1/k)}\}.
+\]
+For the latter bound integrate $|u|^{-1/k}$ over the range of $f$.
+Divide by $l$. The first bound for $l\le d^{k/s}$ and the second
+for $l>d^{k/s}$ give a quotient bounded by the right side of
+\eqref{eq:variation}. The lengths sum to at most $L$. A component
+with no stationary endpoint occupies the whole interval and the
+change of variables gives a constant bound.
+\end{proof}
+
+We first divide $[a,b]$ into a bounded number of intervals on
+which fixed contours separate groups of at most $m$ roots.
+At the left endpoint join roots at distance at most $\rho/(10n)$
+and take the connected groups. They have diameter at most
+$\rho/10$ and mutual distance at least $\rho/(10n)$.
+The boundaries of unions of disks of a smaller fixed radius
+separate the groups. The resolvent bound gives a uniform matrix
+neighbourhood in which the same contours work. By the derivative
+bound on $A$ we may take the intervals short enough to stay in
+half of each neighbourhood.
+
+For group $g$ let $p_{g,Y}$ be the corresponding monic factor
+of $\det(zI-Y)$, of degree $k=k_g$, with mean root $\mu_g(Y)$.
+The coefficients and mean are analytic in $Y$, with bounded first
+two derivatives in a fixed smaller neighbourhood. Indeed the
+integrals of $z^l\tr R_Y(z)/(2\pi\ii)$ give the power sums, and
+Newton's identities give the coefficients. For $k\ge2$ write
+\begin{equation}\label{eq:centred}
+ p_{g,Y}(z)=(z-\mu_g)^k+
+ \sum_{l=1}^{k-2} a_{g,l}(Y)(z-\mu_g)^l+w_g(Y).
+\end{equation}
+In particular $w_g(A(x))$ has bounded $C^{1,s-1}$ norm.
+
+On each such interval place a cut whenever the integral of
+\begin{equation}\label{eq:mesh}
+ d^{1-m}\|A'\|+
+ \sum_{g:k_g\ge2} d^{1-k_g}
+ \frac{|(w_g(A))'|}{d+|w_g(A)|^{1/k_g}}
+\end{equation}
+reaches a small constant $\lambda>0$, restarting at each cut.
+By \eqref{eq:variation} the total integral is at most
+$C(d^{1-m}+d^{-m/s})\le C d/\eps$. This partition is independent
+of $R$, $\zeta$ and $j$. For the scalar path of
+Proposition~\ref{prop:degree} the first term of \eqref{eq:mesh}
+alone ensures that the maximum cell length tends to zero.
+
+\subsection{The moving norm on a cell}
+The groups in \eqref{eq:centred} control the mesh and the
+variation of the determinant. For the norm we use the finer contours of
+\eqref{eq:moments} at $\eta=Rd$, centred at roots of the left
+endpoint matrix $B$. On this cell put
+\[
+ Y=B+\zeta(A-B),\qquad
+ D_g=\max_{p_{g,B}(\lambda')=0}|\lambda'-\mu_g(B)|.
+\]
+The constant term in \eqref{eq:centred} must be controlled more
+accurately when $D_g$ is small.
+
+\begin{lemma}\label{lem:cell}
+Let $|\zeta|\le R$ and $2\le R\le c_0/d$ as in
+Theorem~\ref{thm:disk}. For $c_0$ and $\lambda$ sufficiently
+small, $Y$ stays in the
+neighbourhood of analyticity and its roots pair with those of
+$B$ within $\eta/4$. Set
+\begin{equation}\label{eq:W}
+ W=\eta^{1-m}\|Y'\|+
+ \sum_{g:k_g\ge2}\eta^{1-k_g}
+       \frac{|(w_g(Y))'|}{D_g+\eta}.
+\end{equation}
+Then $\int_{\rm cell}W\dd x\le C\lambda$ and
+$\|J'_Yv\|\le CW\|J_Yv\|$ on the fixed contours of this cell.
+\end{lemma}
+
+\begin{proof}
+We estimate the coefficients after interpolation, then the
+determinant away from the roots of $B$, and finally the derivative
+of each moment. All integrals in this proof are on the cell.
+
+\step{Step 1. Variation of the coefficients.}
+Put $H=\int\|A'\|$ and $H_g=\int|(w_g(A))'|$ for $k=k_g\ge2$.
+As $|w_g(B)|\le D_g^k$, the choice \eqref{eq:mesh} gives
+\[
+ H\le\lambda d^{m-1},\qquad
+ H_g\le\lambda d^{k-1}(d+D_g+H_g^{1/k}).
+\]
+If $H_g^{1/k}>d+D_g$, we obtain
+$H_g^{(k-1)/k}\le2\lambda d^{k-1}$, impossible for
+$2\lambda<1$. Hence $H_g\le2\lambda d^{k-1}(D_g+d)$.
+Moreover $\sup\|Y-B\|\le RH\le\lambda\eta^{m-1}$, so the
+neighbourhood can be used. Subtracting $\zeta D w_g(A)A'$
+from $D w_g(Y)\zeta A'$ and using bounded second derivatives,
+we find
+\[
+ \int|(w_g(Y))'|\le R H_g+C R^2 H^2
+             \le C\lambda\eta^{k-1}(D_g+\eta).
+\]
+Here $2m-2\ge k$ and $\eta\le1$. This and $\int\|Y'\|\le RH$
+give the claimed bound on $\int W$.
+
+\step{Step 2. Relative change of the determinant.}
+Fix $|z|\le 2M+2$ with $\dist(z,\spec B)\ge\eta/(32n)$.
+In a group of size $k\ge2$, put $r=|z-\mu_g(B)|$.
+Each of the $k$ distance factors in $|p_{g,B}(z)|$ is at
+least $\eta/(32n)$. Keep the largest factor separately.
+By averaging it is at least $r$, and by the triangle inequality
+it is at least $D_g/2$. Consequently
+\begin{align*}
+ |p_{g,B}(z)|&\ge c\eta^{k-1}(r+D_g+\eta),\\
+ |\partial_x p_{g,Y}(z)|&\le |(w_g(Y))'|+
+                          C\|Y'\|(r+D_g+\eta).
+\end{align*}
+For the derivative bound use $|z-\mu_g(Y)|\le r+C\eta$ in
+\eqref{eq:centred}. When the mean in the linear term is
+differentiated, there is no remaining power of $z-\mu_g(Y)$.
+For $k\ge3$ this term is controlled by
+$|a_{g,1}(B)|\le kD_g^{k-1}$ and
+$|a_{g,1}(Y)-a_{g,1}(B)|\le C\eta$. For $k=2$ it is absent.
+
+Thus $|\partial_x p_{g,Y}|/|p_{g,B}|\le CW$. A singleton costs
+at most $C\eta^{-1}\|Y'\|\le CW$. Integrating gives
+$p_{g,Y}/p_{g,B}=1+O(\lambda)$ for every group. For
+$p_Y(z)=\det(zI-Y)$, multiplication and differentiation yield
+\begin{equation}\label{eq:det}
+ |p_Y|\ge |p_B|/2,\qquad |\partial_x p_Y|\le CW|p_B|
+\end{equation}
+after decreasing $\lambda$. The roots therefore stay inside
+the union of disks about $\spec B$ of a common radius between
+$\eta/(32n)$ and $\eta/(16n)$, with the count on each component
+unchanged. The diameter bound gives the pairing.
+
+\step{Step 3. Derivative of the moments.}
+On the contours of \eqref{eq:moments},
+\[
+ \partial_x R_Y(z)=
+ \frac{\partial_x\adj(zI-Y)}{p_Y(z)}
+ -\frac{\partial_x p_Y(z)}{p_Y(z)}R_Y(z).
+\]
+By \eqref{eq:det}, the first term is bounded by
+$C\eta^{-m}\|Y'\|$. By \eqref{eq:point} and \eqref{eq:det}, the
+second applied to $v$ has norm at most
+$CW\eta^{-1}\|J_Yv\|$. Integration over length $O(\eta)$
+and \eqref{eq:equiv} prove the derivative bound.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:disk} and the upper bound in
+Theorem~\ref{thm:main}]
+For $s>1$ and $m\ge2$ use $J_Y$ and $w=CW$ in \eqref{eq:volume}.
+Lemma~\ref{lem:cell} applied at $\zeta=1$ pairs the eigenvalues
+of $A(x)$ with the reference roots of $B$. Hence the normal
+part has the required real parts up to $O(\eta)$, also when
+$\zeta$ is complex.
+
+At a cut the interpolated matrix can jump. Let $A_1$ be the
+physical matrix at the right end of the cell. On each fixed
+vector, the norms for $B+\zeta(A_1-B)$ and $A_1$ in the old
+contours are comparable to the norm for $B$, by integrating
+the derivative bound of Lemma~\ref{lem:cell} at $\zeta$ and
+at $1$. We can now change contours at $A_1$ by
+Lemma~\ref{lem:moments}, as in Figure~\ref{fig:cut}.
+
+\input{figures/cut}
+
+The comparison factors for $j$-volumes are at most the $j$th
+powers of those for vectors. For $m\ge2$ the number of cuts and
+the integral of $w$ are both $O(d/\eps)$. For $m=1$ the
+product of norm changes is bounded by $\exp(Cd/\eps)$ by
+Section~\ref{sec:proof}.2. Passing to Euclidean norms at the
+two outer ends costs at most $C\eta^{-j(m-1)}$ in total, even
+on partial cells. Integrating \eqref{eq:volume} and maximizing
+over initial orthonormal $j$-tuples gives \eqref{eq:disk}, hence
+\eqref{eq:tail}. With $R=2$ and $\zeta=1$ the same proof,
+including the contribution of $E$ in \eqref{eq:volume}, gives
+\eqref{eq:upper} and its perturbation estimate. For $j=n$ and
+$E=0$ equality with $S_n$ follows by differentiating $\det U$.
+\end{proof}
+
+For $m\ge2$ the fixed-norm proof also works for a general common
+modulus of continuity $\omega$. It suffices for \eqref{eq:disk}
+and \eqref{eq:tail} that $d\to0$, $d\ge\eps$ and
+$\omega(\eps/d)\le c d^m$ for a small fixed $c$.
+For instance one can take
+$d=\max\{\sqrt\eps,(\omega(\sqrt\eps)/c)^{1/m}\}$.
+If $d\ge\eps\log(1/\eps)$ the prefactor is absorbed in
+\eqref{eq:upper} as well.

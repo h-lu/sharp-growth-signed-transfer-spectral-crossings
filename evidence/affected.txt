@@ -1,0 +1,9 @@
+M1  Exact characteristic data, determinant, change of variables and entry.
+    (alpha, beta, gamma, rho) in (18), lambda_ang > 0 in (19)
+    actual (-1, 3/2, -2, 0), lambda_ang^2 = 9
+    printed (9c) (1, 3/2, -2, 0), lambda_ang^2 = 9/17
+    Switched root squared 1/2.
+    On [2/3,4/5] the linear and correction exponents are at most -9/50 and -147/200.
+M2  Integral -r, both losses r, both test exponents r-x, identical row images.
+    At r=1/2, p=3/4, test exponent -1/4 at p. At x=1/4, order is reversed.
+    The tie is at x=r. The excess over extrapolated (6.15) at k=1 is (r-x)_+.

@@ -1,0 +1,6 @@
+.work/
+__pycache__/
+*.aux
+*.log
+*.fls
+*.out

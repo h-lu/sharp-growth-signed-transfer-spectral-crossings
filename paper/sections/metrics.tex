@@ -1,0 +1,119 @@
+\section{A metric of bounded variation along a polynomial path}
+\label{app:metric}
+
+For Theorem~\ref{thm:semigroup} we first find a uniformly
+equivalent metric at each matrix, then control its variation
+using the polynomial approximant. Lemma~\ref{lem:metric} is
+the implication (1) $\Rightarrow$ (4) of the continuous-time
+Kreiss matrix theorem \cite[Theorem~2.2]{Jin} applied to the
+family with fixed $n,K$, after rescaling each metric to have
+least eigenvalue one.
+
+\begin{lemma}\label{lem:metric}
+If $B$ is an $n\times n$ complex matrix and $\|e^{tB}\|\le K$
+for all $t\ge0$, there is a Hermitian $I\le P\le H I$ with
+$B^*P+PB\le0$, where $H$ depends only on $n$ and $K$.
+\end{lemma}
+\begin{proof}
+The scalar case is immediate. Assume the result in lower
+dimensions. If it fails in dimension $n$, choose $B_l$ for
+which no $P$ works with $H=l$. Subtract $\ii\Im(\tr B_l)I/n$
+and normalize to norm one. This preserves the admissible metrics
+and semigroup bound, and a scalar imaginary matrix admits $P=I$.
+A subsequential limit $B$ has norm one and real trace, and
+$\|e^{tB}\|\le K$ for every $t\ge0$.
+
+If all eigenvalues have negative real part, the positive matrix
+\[
+ P=\int_0^\infty e^{tB^*} e^{tB}\dd t
+ \quad\text{satisfies}\quad B^*P+PB=-I .
+\]
+The strict inequality persists nearby and a fixed rescaling
+gives $P\ge I$. If the only distinct eigenvalue is on the
+imaginary axis, boundedness excludes a nontrivial Jordan block.
+The limit is then scalar, hence zero by the trace condition.
+In every remaining case separate at least two spectral groups
+by fixed contours. The spectral projections are uniformly
+bounded near the limit. Concatenating orthonormal bases of the
+ranges gives a basis with uniformly bounded inverse, since each
+coordinate block is obtained by a bounded projection followed
+by an isometry. On each range the semigroup bound is still $K$.
+By induction the direct sum of the metrics, transported back and
+rescaled, has a uniform bound. This contradicts the choice of
+sequence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:semigroup}]
+We construct a selection, estimate its variation by counting
+level crossings, and apply the resulting metrics to products
+of frozen exponentials.
+
+\step{Step 1. Selection.}
+At $Z=Q(x)$ consider the pairs $(Y,P)$ satisfying
+\begin{equation}\label{eq:choose}
+ \|Y-Z\|\le h,\qquad I\le P\le H I,\qquad
+ Y^*P+PY\le2\alpha_1(Y)P .
+\end{equation}
+This set is compact and nonempty by Lemma~\ref{lem:metric}
+applied to $A(x)-\alpha_1(A(x))I$. In the uniformly diagonalizable
+case also require $[Y,P^{-1}Y^*P]=0$, namely normality in the
+metric $P$. We may then use $H=K^2$ by declaring a diagonalizing
+basis for $A(x)$ orthonormal and rescaling.
+
+Select the lexicographic minimum in fixed real coordinates.
+Feasibility and minimality are first-order conditions over
+$\R$. Use real and imaginary parts, test matrix inequalities
+on all vectors and express inverses by matrix identities. The spectral abscissa is the real part
+of a root with none further to the right. Real quantifier
+elimination \cite[Theorem~10]{Basu} expresses any such formula
+as a finite Boolean combination of polynomial sign conditions in
+its free variables. Thus for each real coordinate $p$ of $P$,
+the test $p>t$ uses fixed polynomials in $Z,h,H,t$ independent
+of the degrees $p_i$ of $Q$.
+
+\step{Step 2. Variation.}
+On piece $i$, substituting $Z=Q(x)$ with $h,H,t$ fixed gives
+polynomials of degree at most $C p_i$. Identically zero tests
+have constant sign. Thus the indicator of $p>t$ has variation
+at most $C(1+p_i)$, including isolated values at roots and the
+endpoints. For every partition of this piece,
+\[
+ \sum_l|p(x_l)-p(x_{l-1})|=
+ \int_{-H}^H\sum_l|\mathbf1_{\{p(x_l)>t\}}-
+                    \mathbf1_{\{p(x_{l-1})>t\}}|\dd t .
+\]
+Summing over coordinates and pieces, including jumps, gives
+$\operatorname{Var}(P)\le C P_0$.
+
+\step{Step 3. Products.}
+At each $x$, $\|Y-A(x)\|\le2h$. Let $P_A$ be a metric from
+Lemma~\ref{lem:metric} for $A(x)-\alpha_1(A(x))I$.
+For $Yv=\lambda v$ with $\Re\lambda=\alpha_1(Y)$ we obtain
+\[
+ (\alpha_1(Y)-\alpha_1(A(x)))v^*P_Av
+ \le \Re(v^*P_A(Y-A(x))v)\le 2Hh\|v\|^2.
+\]
+Thus $\alpha_1(Y)\le\alpha_1(A(x))+2Hh$. Under uniform diagonalizability,
+the resolvent of $A(x)$
+is bounded by $K/\dist(z,\spec A(x))$. The counting argument
+of Lemma~\ref{lem:roots} pairs its roots with those of $Y$
+within $Ch$. In the selected metric, $Z+\zeta(A-Z)$ differs
+from $Y$ by $O(Rh)$. Thus \eqref{eq:choose} bounds the frozen
+logarithmic rate for $j=1$ by $\alpha_1(A(x))+CRh$ in fast
+time. With normality, the trace argument in \eqref{eq:volume}
+gives $\sigma_j(A(x))+CRh$ for every $j$.
+
+For two consecutive sample points we have
+\[
+ \widetilde P\le P+\|\widetilde P-P\|I
+ \le e^{\|\widetilde P-P\|}P .
+\]
+Thus a change of metric costs at most
+$\exp(j\|\widetilde P-P\|/2)$ in volume. For the product of
+sampled exponentials the total cost is at most $\exp(CP_0)$ by
+Step~2, with bounded end factors. The step generators
+on successively finer partitions converge in $L^1$ on each
+piece. For fixed $\eps,\zeta$ the propagators converge by
+variation of constants, and the sums for $\sigma_j(A(x))$
+converge by continuity. This proves \eqref{eq:semibound}.
+\end{proof}

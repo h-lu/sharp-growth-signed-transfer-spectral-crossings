@@ -1,0 +1,29 @@
+\begin{figure}[tbp]
+\centering
+% The solid curve in (7.14) uses the prepared losses L(1,1/2,1/6,0).
+% For the dashed curve, substitute the fixed input's losses L(1,1,1,0)
+% into (7.9). Only the first and last branches attain the minimum.
+\begin{tikzpicture}[x=3.24cm,y=5.4cm,>=Latex,font=\small]
+\foreach \x/\y in {.5/.5,1/{2/3},1.5/1,3/1}
+  \draw[black!35,densely dotted] (\x,.2)--(\x,\y)--(0,\y);
+\draw[->] (0,.2)--(3.76,.2) node[right] {$L$};
+\draw[->] (0,.2)--(0,1.13);
+\node[rotate=90] at (-.40,.67) {limiting $x_e^2$};
+\foreach \x/\lab in {0/0,.5/{1/2},1/1,1.5/{3/2},2/2,3/3}
+  \draw (\x,.2)--++(0,-.019) node[below] {$\lab$};
+\foreach \y/\lab in {.25/{1/4},.5/{1/2},{2/3}/{2/3},1/1}
+  \draw (0,\y)--++(-.035,0) node[left] {$\lab$};
+\draw[deepblue,line width=1.65pt] (0,.25)--(.5,.5)--(1,{2/3})--(3,1)--(3.55,1);
+\draw[burnt,line width=1.1pt,dash pattern=on 5pt off 3pt]
+  (0,.25)--(1.5,1)--(3.55,1);
+\foreach \x/\y in {.5/.5,1/{2/3},3/1}
+  \filldraw[fill=white,draw=deepblue,line width=1.15pt] (\x,\y) circle[radius=2.4pt];
+\fill[burnt] (1.5,1) ++(-2.6pt,-2.6pt) rectangle ++(5.2pt,5.2pt);
+\node[burnt] (fixed) at (.56,.91) {fixed input};
+\draw[burnt,dashed,->] (fixed.south) -- (.98,.75);
+\node[deepblue] (prepared) at (2.49,.53) {prepared inputs};
+\draw[deepblue,->] (prepared.north) -- (2.03,.817);
+\end{tikzpicture}
+\caption{Squared exit limits for prepared inputs \eqref{eq:four} and the fixed input $w$ (dashed).}
+\label{fig:four}
+\end{figure}

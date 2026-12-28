@@ -1,0 +1,466 @@
+\section{Attained volumes and simultaneous cancellations}
+\label{sec:mergers}
+
+The equalities $\eps\log\|\wed j U_b\|=S_j(b,a)+o(1)$ for
+all $1\le j\le n$ are compatible with severe losses for
+individual vectors. We show this at coalescing spectral
+crossings in a family which generates the full matrix algebra
+on every open interval. The reason is that volume growth tests
+minors of a connection matrix, while the return of a single
+vector tests its distance from a succession of kernels.
+
+\subsection{Two tests on a connection matrix}
+Suppose a transfer has the factorization
+\begin{equation}\label{eq:weighted}
+ \mathcal U=T_+ V_+\mathcal C V_- T_-,
+ \qquad V_{\pm}=\diag_i(e^{a_{\pm,i}/\eps}H_{\pm,i}).
+\end{equation}
+The two block partitions may differ. On each side the real weights
+are nonincreasing with cumulative block sizes $q_{\pm,i}$.
+Assume $T_\pm,\mathcal C$ and their inverses are uniformly
+bounded. For both signs suppose
+$\max\{\|H_{\pm,i}\|,\|H_{\pm,i}^{-1}\|\}\le e^{\tau/\eps}$
+with $\tau\ge\eps$.
+For an index set $I$, let $a_\pm(I)$ denote the sum of its
+weights, each block weight repeated according to block size.
+Let $\mathcal C^{(i)}$ be the first $q_{+,i}$ rows. For a unit
+vector $v$ put
+\begin{equation}\label{eq:losses}
+ z=V_-T_-v,\qquad \widehat z=z/\|z\|,\qquad
+ L_i=-\eps\log\dist(\widehat z,\ker\mathcal C^{(i)}).
+\end{equation}
+These losses decrease weakly from a possibly infinite value to
+zero. Every full rank hypothesis below includes a uniform positive
+lower bound on the least nonzero singular value.
+
+\begin{proposition}\label{prop:connection}
+Uniformly in $v$ and $1\le j\le n$,
+\begin{align}
+ \eps\log\|\mathcal U v\|
+ &=\eps\log\|z\|+\max_i(a_{+,i}-L_i)+O(\tau),\label{eq:prefix}\\
+ \eps\log\|\wed j\mathcal U\|
+ &=\max_{|I|=|J|=j}\{a_+(I)+a_-(J)
+         +\eps\log|\det\mathcal C[I,J]|\}+O(\tau).\label{eq:minors}
+\end{align}
+If every rectangle of the first $q_{+,i}$ rows and first
+$q_{-,k}$ columns has full rank, the maximum in \eqref{eq:minors}
+equals the sum of the largest $j$ weights on each side up to
+$O(\eps)$, even for cuts within blocks.
+
+Let $E$ be the first incoming coordinate block of dimension
+$r_-$, and $i_*$ the first index with $q_{+,i_*}\ge r_-$.
+Suppose $\mathcal C^{(i)}|_E$ has full rank for $i\le i_*$.
+If $\tau=o(1)$, the first incoming weight exceeds the remaining
+ones by a fixed gap, and $\|\operatorname{proj}_E T_-v\|\ge c>0$,
+then $\eps\log\|z\|=a_{-,1}+O(\tau)$,
+$L_{i_*}=O(\eps)$ and restricting the maximum in
+\eqref{eq:prefix} to $i\le i_*$ changes it by at most $O(\eps)$. Conversely, all lists
+$+\infty\ge l_1\ge\cdots\ge l_{i_*}=0$ are attainable by
+unit inputs with $T_-v\in E$, to $L_i=l_i+O(\eps)$ for finite
+entries and exactly for infinite entries.
+\end{proposition}
+
+\begin{proof}
+For \eqref{eq:prefix}, write $u=\mathcal C\widehat z$ in outgoing
+blocks. Since the weights decrease,
+\[
+ \max_i e^{a_{+,i}/\eps}\|u_i\|
+ \asymp\max_i e^{a_{+,i}/\eps}\|\mathcal C^{(i)}\widehat z\|.
+\]
+Each row restriction of $\mathcal C$ has least singular value
+at least $\|\mathcal C^{-1}\|^{-1}$ by testing its adjoint.
+Its value on $\widehat z$ thus has norm comparable to the distance
+in \eqref{eq:losses}. The outer factors and the $H_{+,i}$
+cost $O(\tau)$ in the scaled logarithm.
+
+For \eqref{eq:minors} commute the $H_{\pm,i}$ past the scalar
+weights on their own sides to the outside. Their removal costs
+$O(\tau)$ by the two-sided norm bounds. The remaining exterior
+matrix has entries equal to the weighted minors, and its norm
+is comparable to the largest absolute entry. To see the effect
+of full ranks, bracket $j$ on the two sides by successive
+cumulative sizes $u\le j\le U$ and $w\le j\le W$, allowing
+zero. We need a nonsingular $j$-minor in the $U$ by $W$ rectangle
+containing the first $u$ rows and $w$ columns. Suppose $u\le w$,
+transposing if necessary. On the first $w$ columns the first
+$u$ rows extend to $w$ independent rows among the first $U$.
+With this pivot, the remaining Schur complement has rank at least
+$j-w$, so the minor extends to size $j$. For $w=0$ use the rank
+of the entire rectangle. This minor has the largest weight.
+Compactness and the rank margins bound the largest absolute
+determinant among such choices away from zero.
+
+Finally, the incoming gap gives the estimate for $\|z\|$ and
+$\dist(\widehat z,E)=O(e^{-c/\eps})$. Injectivity on $E$ at
+$i_*$ gives $L_{i_*}=O(\eps)$, so later terms cannot improve
+the maximum by more than $O(\eps)$. For the converse put
+$F_0=E$ and $F_i=E\cap\ker\mathcal C^{(i)}$. The ranks give
+strict inclusions down to $F_{i_*}=0$. Choose unit vectors
+$w_i\in F_{i-1}\cap F_i^\perp$ and set
+\[
+ z_0=\sum_{i=1}^{i_*}e^{-l_i/\eps}w_i,\qquad
+ v=\frac{T_-^{-1}V_-^{-1}z_0}{\|T_-^{-1}V_-^{-1}z_0\|}.
+\]
+The $w_i$ are orthogonal, $1\le\|z_0\|\le\sqrt{r_-}$ and
+$\dist(z_0,F_i)^2=\sum_{k\le i}e^{-2l_k/\eps}$. This distance
+is comparable to $\|\mathcal C^{(i)}z_0\|$ by the restricted
+rank margins. Since $\widehat z=z_0/\|z_0\|$, the claims follow.
+\end{proof}
+\subsection{A coupled passage with merging eigenvalues}
+We now realize \eqref{eq:weighted} with arbitrary prescribed
+group sizes $n_1,\ldots,n_\ell$, $\ell\ge2$. Take a compact
+family of real matrices
+$D=\diag(D_1,\ldots,D_\ell)$ with $\sym D\ge gI$, $g>0$.
+All eigenvalues of $D_i$ have real part $\gamma_i$ with
+$\gamma_1>\cdots>\gamma_\ell>0$ and uniform strict gaps.
+With finitely many real parameters $\xi_l$ in a compact set put
+\begin{equation}\label{eq:family}
+ \begin{aligned}
+ f_\xi(t)&=e^{-t^4}\prod_l(t-\xi_l)^2,\qquad h=\sqrt\eps,\\
+ A(x)&=xD+\frac h\sigma f_\xi\left(\frac{x}{\sigma h}\right)B,
+                \qquad -1\le x\le b,\quad b>1 .
+ \end{aligned}
+\end{equation}
+Here $B$ ranges in a compact set of real matrices and $\sigma>0$
+is small and fixed. The coefficients are analytic in $x$, with
+a uniform Lipschitz bound for fixed $\sigma$. Write $\lambda=1/\eps$.
+In the variable $t=x/(\sigma h)$, removing the free evolution
+$e^{\sigma^2t^2 D/2}$ gives the equation
+\begin{equation}\label{eq:central}
+ Z'=f_\xi(t)e^{-\sigma^2t^2 D/2} B e^{\sigma^2t^2 D/2}Z,\qquad
+ \mathcal C=Z(+\infty,-\infty),
+\end{equation}
+where $Z(t,v)$ denotes the propagator from $v$ to $t$.
+Since $x<0$ on entry, the fastest incoming group is the
+\emph{last} in physical column order. For the rank test in
+Proposition~\ref{prop:connection} we take the column groups of
+$\mathcal C$ in order $(\ell,\ldots,1)$ and the row groups in
+order $(1,\ldots,\ell)$.
+
+\begin{theorem}\label{thm:family}
+The limit in \eqref{eq:central} exists, with
+$\|\mathcal C\|+\|\mathcal C^{-1}\|\le C$. On every $[x_0,b]$ with $x_0>0$,
+\begin{equation}\label{eq:dense}
+ U(x,-1)=\mathcal U(x)+O(e^{-c\lambda^2}),\qquad
+ \mathcal U(x)=e^{\lambda x^2D/2}\mathcal C e^{-\lambda D/2}.
+\end{equation}
+The error estimate holds through two derivatives in $x$ or
+$\lambda$ at fixed $D,B,\xi,\sigma$. For each exterior power,
+the error and these derivatives applied to $v$ are bounded by
+$C e^{-c\lambda^2}\|(\wed j U(x,-1))v\|$, with $c$ possibly
+decreased.
+
+Let $J$ be tridiagonal with positive sub- and superdiagonals.
+For $B$ sufficiently close to $J$ and $\sigma$ sufficiently
+small, every minor of $\mathcal C$ taken in increasing
+physical row and column order has a uniform positive lower
+bound. For fixed $D$, in this
+neighbourhood in $\R^{n\times n}$
+there is an open dense set of $B$ for which the values of $A$
+on every open interval generate the full complex matrix algebra.
+These assertions require no separation among the $\xi_l$.
+\end{theorem}
+
+\begin{proof}
+The coefficient in \eqref{eq:central} and its first derivative
+are bounded by $C e^{-t^4/2}$ for bounded $\sigma$. Integrating
+the ordered series gives convergence, the inverse bound and
+continuity including $\sigma=0$. The tails beyond
+$-\sqrt\lambda/\sigma$ and $x\sqrt\lambda/\sigma$ cost
+$O(e^{-c\lambda^2})$. Differentiating at the two moving endpoints
+uses the coefficient and its first derivative there, with
+only polynomial factors in $\lambda$. The outer exponentials
+in \eqref{eq:dense}, their inverses and their derivatives through
+order two are bounded by $e^{C\lambda}$. Hence the absolute
+estimate holds also for wedges by multilinearity. The inverse
+bound $\|(\wed j U)^{-1}\|\le e^{C\lambda}$ gives the relative
+estimate with the undifferentiated image on the right.
+
+At $\sigma=0$ we have $\mathcal C=e^{uB}$ with
+$u=\int_\R f_\xi$, which has a positive minimum on the compact parameter set.
+For $B=J$ all minors are positive by Schwarz's theorem
+\cite[Theorem~6]{MS}. In fact, the minors of order $j$ are the entries of
+$\wed j(e^{uJ})=e^{uJ^{[j]}}$. Each off-diagonal move in $J^{[j]}$
+shifts one index to a vacant neighbour and has positive sign
+since the order is preserved. Every $j$-subset can reach
+$\{1,\ldots,j\}$ by left shifts, each reversible. For large $c$
+the matrix $H=J^{[j]}+cI$ is nonnegative. Hence every entry of
+$e^{uH}$ has a positive term in its series and $e^{uJ^{[j]}}=e^{-cu}e^{uH}$
+is positive entrywise. Continuity gives the neighbourhood and
+uniform lower bounds.
+
+The scalar coefficients of $D$ and $B$ in \eqref{eq:family}
+are independent on every open interval by analyticity and
+decay at infinity. For nonscalar $D$ there is a real basis in
+which all off-diagonal entries are nonzero. Each entry of
+$S^{-1}DS$ times $\det S$ is polynomial in $S$, and for each
+off-diagonal position it is nonzero in some basis by choosing
+$v,Dv$ independent. The product of these polynomials with
+$\det S$ therefore has a nonzero value. Choose a $B$ diagonal
+with distinct entries in that basis. Polynomial interpolation
+gives all diagonal matrix units, and multiplying $D$ on both
+sides by these gives the remaining units up to nonzero factors.
+Some determinant of $n^2$ vectorized words in $D,B$ is thus a
+nonzero polynomial in $B$. Its nonvanishing is open and dense,
+and full generation is open by the same determinant test.
+\end{proof}
+
+Take $B$ with simple spectrum, possible also under full generation.
+At $x=\sigma h\xi_l$ the coefficient equals $xD$, with a
+multiple eigenvalue whenever $D$ has one. At a prescribed zero
+$\xi_l=0$ all eigenvalues meet and $A'(0)=D$. Thus the order
+of the groups in real part reverses across zero. The
+degeneracies are isolated for fixed $\eps$, since the
+discriminant of $B+zD$ is nonzero at $z=0$ and the ratio of
+the two scalar coefficients is nonconstant. If $D$ has a
+multiple root, distinct collisions can therefore merge as
+several $\xi_l$ tend to zero.
+
+The signs of the minors depend on the coupling. In fact, if
+$B$ in \eqref{eq:central} may depend analytically on $t$ with
+the resulting coefficient integrable on $\R$, every real
+$\mathcal C$ of positive determinant occurs.
+By polar decomposition and planar rotations write
+$\mathcal C=e^K e^S$ with $K$ skew-symmetric and $S$ symmetric.
+Put $I_f=\int_\R f_\xi$, $F(t)=I_f^{-1}\int_{-\infty}^t f_\xi$
+and take
+\[
+ B(t)=I_f^{-1} e^{\sigma^2t^2D/2}
+ (K+e^{K F(t)} S e^{-K F(t)})e^{-\sigma^2t^2D/2}.
+\]
+Then $Z(t,-\infty)=e^{K F(t)}e^{S F(t)}$ by differentiation,
+and $f_\xi B$ and its derivative decay as $O(e^{-t^4/2})$.
+Conversely the determinant is positive by integrability and
+the trace formula.
+\subsection{All leading volumes and an interval of first returns}
+Use constant $B$ and $\sigma$ as in the positive-minor assertion
+of Theorem~\ref{thm:family}. Write $\beta_1,\ldots,\beta_n$
+for $\gamma_1,\ldots,\gamma_\ell$ repeated according to group size
+in decreasing order. Put $\tau=\eps\log(1/\eps)$, improved to
+$\tau=\eps$ when all $D_i-\gamma_i I$ are skew-symmetric.
+The last physical block $E$ is therefore the first incoming
+block in \eqref{eq:weighted}. Let $r_-=n_\ell$ and put
+\[
+ q_i=\sum_{k\le i}n_k,\quad q_0=0,\quad i_*=\min\{i:q_i\ge r_-\},
+ \qquad b_i=\sqrt{\gamma_\ell/\gamma_i},\qquad
+ A_i(x)=(\gamma_i x^2-\gamma_\ell)/2 .
+\]
+Use \eqref{eq:losses} with $z=e^{-\lambda D/2}v$ and the first
+$q_i$ rows of $\mathcal C$ in physical order. Take $\eps T'=1$.
+
+\begin{corollary}
+For every fixed $x_0>0$\label{cor:family} and $x_0\le x\le b$,
+\begin{equation}\label{eq:attained}
+ \eps\log\|\wed j U(x,-1)\|
+ = S_j(x,-1)+O(\tau)
+ =\frac12\sum_{l=1}^j(\beta_l x^2-\beta_{n+1-l})+O(\tau).
+\end{equation}
+For a unit input $v$ with $\|\operatorname{proj}_E v\|\ge c>0$,
+the first return is
+\begin{equation}\label{eq:envelope}
+ x_e=\min_{i\le i_*}\sqrt{\frac{\gamma_\ell+2L_i}{\gamma_i}}
+                 +O(\tau).
+\end{equation}
+All limiting loss lists through $i_*$ in
+Proposition~\ref{prop:connection} occur with $v\in E$. For fixed $D$, limiting first
+returns with such varying inputs fill $[b_1,b_{i_*}]$. For
+sufficiently small fixed $x_0>0$, using the unit level of
+$\|\mathcal U(x)v\|$ on $[x_0,b]$ gives errors $O(e^{-c\lambda^2})$
+in position, time and direction.
+\end{corollary}
+
+\begin{proof}
+Schur triangularization of $D_i$ bounds the norm of
+$e^{u(D_i-\gamma_i I)}$ for either sign of $u$ by
+$C(1+|u|)^{n_i-1}$, by integration of the triangular terms.
+In the skew-symmetric case the norm is one. In \eqref{eq:dense}
+the outgoing weights are $\gamma_i x^2/2$ and the incoming
+weights $-\gamma_i/2$, the latter taken in reverse group order
+in \eqref{eq:weighted}. Permuting the incoming coordinates only
+changes signs and positions of minors. Thus \eqref{eq:minors}
+gives the right side of \eqref{eq:attained}, using a constant
+multiple of $\tau$ for the block distortions.
+
+To compare with $S_j$, scale $x=\sigma h t$ in \eqref{eq:family}.
+After division by $h(1+|t|)$ the matrices $A(x)$ and $xD$ are
+bounded and differ by $O(f_\xi(t)/(1+|t|))$. Lemma~\ref{lem:roots}
+with $m=n$ pairs their unscaled eigenvalues within
+\[
+ C h(1+|t|)^{1-1/n} f_\xi(t)^{1/n}.
+\]
+For a difference bounded away from zero in the scaled matrices
+one simply increases $C$. The sum of the $j$ largest real parts
+therefore changes in integral by $O(h^2)=O(\eps)$, since the
+displayed weight in $t$ is integrable uniformly. For $xD$,
+integration on the two sides of zero gives the indicated sum.
+This proves \eqref{eq:attained}.
+
+On any fixed $[c,b]$ with $0<c<b$ the groups have gaps in
+real part bounded below by some $g_0>0$ for small $\eps$.
+For $q=q_j$ take $M_j=\exp((S_q(c,-1)+Cd)/\eps)$ from
+Theorem~\ref{thm:main}. By \eqref{eq:attained} at $b$, the
+loss denoted by $\gamma_j$ in \eqref{eq:costs} is
+$Cd+O(\tau)=o(1)$. For fixed $c<p<b$,
+$G_j(p)\ge g_0(p-c)>0$ at every cut. Hence the fixed margin
+after Corollary~\ref{cor:margins} holds and $Q(p)$ is
+exponentially small.
+
+We check the first hit separately. The term containing $B$ in
+\eqref{eq:family} has integrated norm $O(\eps)$. The radial rate
+is strictly negative on $[-1,-x_0]$ and uniformly positive on
+$[x_0,b]$ for small $\eps$. On $[-x_0,x_0]$ the scaled logarithm
+is bounded above by
+\[
+ -g(1-x_0^2)/2+\|D\|x_0^2/2+O(\eps)<0
+\]
+for small fixed $x_0$. By \eqref{eq:prefix} and the ranks on $E$,
+we have
+\[
+ \eps\log\|U(x,-1)v\|=\max_{i\le i_*}(A_i(x)-L_i)+O(\tau)
+ \qquad(x_0\le x\le b).
+\]
+Here $L_{i_*}=O(\eps)$. This maximum increases with slope at
+least $\gamma_\ell x_0$ and is positive at $b$ for small $\eps$.
+Its zero gives \eqref{eq:envelope}.
+The two extreme roots bound all limits. For any
+$x\in[b_1,b_{i_*}]$ take $l_i=A_1(x)$ for $i<i_*$ and
+$l_{i_*}=0$ in Proposition~\ref{prop:connection}. This gives
+the claimed limit. Finally, $\mathcal U(x)$ evolves by $xD$
+and satisfies the same outward inequality on $[x_0,b]$.
+Apply Proposition~\ref{prop:hit} and \eqref{eq:dense}, absorbing
+polynomial factors in the exponential error.
+\end{proof}
+\subsection{Cancellation with a fixed input}
+Suppose $i_*\ge2$ and $D_i=\gamma_i I+\Omega_i$ with
+$\Omega_i$ skew-symmetric. On $E$ take $\Omega_\ell=\omega J_0$,
+$\omega>0$, where $J_0$ generates unit rotation on the first
+two coordinates and vanishes on the rest. Hold $D,B,\xi,\sigma$
+fixed. Denote the submatrix in row group $i$ and column group
+$\ell$ of $\mathcal C$ by $C_i$.
+
+Put $q=q_{i_*-1}$. Restrict the first $q$ rows on $E$ to its
+first $q+1$ coordinates. Form the vector of alternating maximal
+minors by deleting each column in turn, normalize it to length
+one and extend it by zeros in $E$. Call this vector $w$.
+Expansion by the last row shows that $C_iw=0$ for $i<i_*$
+and $C_{i_*}w\ne0$. The first two entries of $w$ have opposite
+signs, so every component of $C_iJ_0w$ is nonzero.
+Define
+\[
+ d_i=\tfrac{\omega}{2}\|C_i J_0 w\|\quad(i<i_*),\qquad
+ d_{i_*}=\|C_{i_*}w\|,\qquad \lambda_k=4\pi k/\omega .
+\]
+At $\lambda_k$ the incoming rotation is the identity. Thus the
+coordinate blocks $i<i_*$ of $\mathcal U(x)w$ vanish exactly, whereas
+\eqref{eq:dense} bounds the corresponding blocks of $U(x,-1)w$
+by $O(e^{-c\lambda_k^2})$ on $[x_0,b]$. For fixed
+$x\in(b_1,b_{i_*})$ we ask how far $\lambda$ can vary from
+$\lambda_k$ while the return still occurs after $x$.
+
+\begin{theorem}\label{thm:fixed}
+For $v=w$ the limiting first returns as $\lambda\to\infty$ fill
+$[b_1,b_{i_*}]$. Given $x\in(b_1,b_{i_*})$, the component of
+$\{\lambda:x_e>x\}$ containing $\lambda_k$ has endpoints, for large $k$,
+\begin{equation}\label{eq:width}
+ \lambda_k\ \pm\ d_1^{-1}e^{-\lambda_k A_1(x)}(1+o(1)).
+\end{equation}
+For $\lambda=\lambda_k+\alpha e^{-\lambda_k A_1(b_{i_*})}$
+with bounded real $\alpha$, the physical time satisfies
+\begin{equation}\label{eq:mixture}
+ \begin{aligned}
+ T_e-\lambda(1+b_{i_*})&=t+o(1),\\
+ \alpha^2 d_1^2 e^{2\gamma_1 b_{i_*}t}
+       +d_{i_*}^2 e^{2\gamma_{i_*} b_{i_*} t}&=1 .
+ \end{aligned}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For every unit $v\in E$, orthogonality in the outgoing blocks
+gives on $[x_0,b]$
+\begin{equation}\label{eq:rotation}
+ \|U(x,-1)v\|^2=
+ \sum_{i=1}^\ell e^{2\lambda A_i(x)}
+       \|C_i e^{-\lambda\Omega_\ell/2}v\|^2+O(e^{-c\lambda^2}).
+\end{equation}
+For $v=w$ and $\eta=\lambda-\lambda_k$ small, the amplitudes
+inside the sum are $d_i|\eta|+O(\eta^2)$ for $i<i_*$ and
+$d_{i_*}+O(|\eta|)$ at $i_*$. At $\lambda_k$ the limiting return
+is therefore $b_{i_*}$, while at a fixed sufficiently small
+nonzero $\eta$ it is $b_1$. Continuity of the transverse hit and
+Corollary~\ref{cor:family} give the interval of limits.
+
+At $\lambda=\lambda_k+\alpha e^{-\lambda_k A_1(x)}$ with fixed
+interior $x$, the squared norm tends to $\alpha^2 d_1^2$ in
+$C^1$ on compact $\alpha$-intervals. Indeed the terms with
+$1<i<i_*$ have $A_i(x)<A_1(x)$ and $A_{i_*}(x)<0$.
+The derivative follows by Taylor expansion of the rotation
+before taking squared norms and by the derivative estimate in
+Theorem~\ref{thm:family}. A strict delay past $x$ is equivalent
+to squared norm below one there. The two transverse level crossings
+give \eqref{eq:width}. On the scale of \eqref{eq:mixture} put
+$x=b_{i_*}+t/\lambda$. The limiting squared norm is the sum in
+\eqref{eq:mixture}, strictly increasing from zero to infinity.
+Its roots at level one stay bounded for bounded $\alpha$.
+The outward inequality gives the time estimate.
+\end{proof}
+
+At the endpoint $x=b_{i_*}$ we have $A_{i_*}(x)=0$.
+Thus the term from group $i_*$ in \eqref{eq:mixture} persists
+even at $\alpha=0$, unlike the corresponding term at the
+interior sections in \eqref{eq:width}.
+
+To make all $i_*$ groups contribute to the same time correction,
+we now vary the incoming vector with $\lambda$.
+For $i<i_*$ choose unit $w_i\in E$ in
+the kernel of the first $q_{i-1}$ rows with $C_i w_i\ne0$,
+and take $w_{i_*}=w$. For real $a_i$ with $a_{i_*}=1$, put
+\[
+ z_0=\sum_{i=1}^{i_*} a_i e^{-\lambda A_i(b_{i_*})}w_i,
+ \qquad v=e^{\lambda\Omega_\ell/2} z_0/\|z_0\|.
+\]
+Then $\|z_0\|\to1$. In row group $i\le i_*$, terms with $j>i$
+vanish after multiplication by $C_i$, and terms with $j<i$
+are exponentially smaller at $x=b_{i_*}+t/\lambda$.
+For $i>i_*$ we have $A_i(b_{i_*})<0$. Thus
+$T_e-\lambda(1+b_{i_*})=t+o(1)$, where \eqref{eq:rotation} gives
+\begin{equation}\label{eq:many}
+ \sum_{i=1}^{i_*}a_i^2\|C_i w_i\|^2 e^{2\gamma_i b_{i_*}t}=1 .
+\end{equation}
+\subsection{Concrete crossings and four competing groups}
+The following choices give explicit coupling matrices.
+Take $B$ with ones on the sub- and superdiagonals and zeros
+elsewhere, $\omega=1$, and all rotations outside $E$ zero.
+For $n_1=1$ the projection $e_1e_1^T$ is a polynomial in $D$.
+The columns $B^k e_1$, $0\le k<n$, form a basis, since the
+last nonzero coordinate of $B^k e_1$ is at $k+1$ and equals
+one. Thus $B^k e_1e_1^T B^l$ span all matrices. Also $B$ is
+symmetric with simple spectrum by the same cyclicity.
+For $(n_i)=(1,2)$ and $(\gamma_i)=(2,1)$ the interval in
+Theorem~\ref{thm:fixed} is $[1/\sqrt2,1]$. For $(n_i)=(1,1,2)$
+and $(\gamma_i)=(3,2,1)$ it is $[1/\sqrt3,1/\sqrt2]$.
+Both have a simultaneous crossing for $\xi_1=0$.
+
+Now take $(n_i)=(1,2,1,5)$ and $(\gamma_i)=(4,3,2,1)$.
+Here $i_*=4$. With $\xi_1=0$ the multiple eigenvalues at
+$\sigma h\xi_2$ merge into the crossing at zero as $\xi_2\to0$.
+For fixed $D,B,\xi,\sigma$, use Proposition~\ref{prop:connection}
+to choose varying inputs in $E$ with prescribed limiting losses
+$L(1,1/2,1/6,0)$, $L\ge0$. For these prepared inputs,
+\eqref{eq:envelope} gives the solid curve of Figure~\ref{fig:four}
+for the limiting squared exit,
+\begin{equation}\label{eq:four}
+ \min\{1/4+L/2,\ 1/3+L/3,\ 1/2+L/6,\ 1\}.
+\end{equation}
+All four branches occur. For the fixed input $w$ take
+$\lambda=\lambda_k+\eta_0 e^{-\lambda_k L}$ with $\eta_0>0$
+small and fixed. The expansion in the proof of
+Theorem~\ref{thm:fixed} gives limiting losses $L(1,1,1,0)$.
+By \eqref{eq:envelope} the dashed curve is
+$\min\{1/4+L/2,1\}$, with a single change at $L=3/2$.
+
+In this example \eqref{eq:attained} follows from the positive
+minors as in Corollary~\ref{cor:family}. For individual inputs,
+any one of four groups can determine the leading return
+position in \eqref{eq:four}. The weights in \eqref{eq:many}
+allow all four to enter the same correction to physical time.
+\input{figures/competition}

@@ -1,0 +1,512 @@
+\section{Volume tests for recovery from terminal rows}
+\label{sec:recovery}
+
+The prediction \eqref{eq:predict} uses the signed terminal rows.
+We test its accuracy by comparing volumes. A large coefficient
+in $L(X)$ can offset the separation of two groups. To bound it
+and the corresponding entry of $L(X)^{-1}$ we replace one row
+in two different volumes.
+
+Bochi and Gourmelon \cite[preprint, Theorem~A]{BG} characterize
+domination for continuous bundle automorphisms over a homeomorphism
+of a compact space by a uniform exponential gap in the singular
+values of the iterates. Kuptsov and Parlitz
+\cite[preprint, Section~IV.B]{KP} use triangular factorizations
+of pairings of Lyapunov bases to compute covariant vectors.
+Here we have one finite passage and seek accuracy for all inputs.
+
+\subsection{Two volume measurements}
+Retain \eqref{eq:gap} and Construction~\ref{con:rows}. For
+$q=q_j$, $j<\ell$, let $W_j^b$ be the Euclidean volume of the
+first $q$ rows of $P(b)^{-1}U_b$. Choose any
+$M_j\ge\|\wed q U_c\|$. We compare two losses,
+\begin{equation}\label{eq:costs}
+ \gamma_j=S_q(b,c)+\eps\log\frac{M_j}{\|\wed q U_b\|},
+ \qquad
+ \widehat\gamma_j=S_q(b,c)+\eps\log\frac{M_j}{W_j^b}.
+\end{equation}
+Thus $\gamma_j$ uses the largest volume and $\widehat\gamma_j$
+uses specified rows. Under \eqref{eq:class}, Theorem~\ref{thm:main}
+allows $M_j=\exp((S_q(c,a)+C d)/\eps)$ without a splitting on
+$[a,c]$. The subscripts $\le j$ and $>j$ select the diagonal
+blocks of $V$ or row blocks of $X$ on either side of $q_j$.
+Put
+\begin{equation}\label{eq:Q}
+ \begin{aligned}
+ \chi_j(x)&=\|V_{>j}(x)\|\,\|V_{\le j}(x)^{-1}\|,\\
+ Q(x)&=\max_{j<\ell}e^{(\gamma_j)_+/\eps}\chi_j(x),&
+ \widehat Q(x)&=\max_{j<\ell}e^{(\widehat\gamma_j)_+/\eps}\chi_j(x).
+ \end{aligned}
+\end{equation}
+The growth within individual groups is included in $\chi_j$.
+Let $J_q(x)$ be the volume of the first $q$ columns of $P(x)$.
+We use $D=P^{-1}P'$ as in Lemma~\ref{lem:graph}.
+
+\begin{theorem}\label{thm:recovery}
+Under the hypotheses of Lemma~\ref{lem:graph} there are uniform
+$C,\lambda,c_*>0$ with the following properties. For every
+$x\in[c,b]$ the singular values of $\diag(H_i(x))R$ form the
+multiset union of those of the row blocks $H_i(x)R_i$.
+For $c\le p\le x\le b$,
+\begin{equation}\label{eq:Qdecay}
+ Q(x)\le C e^{-\lambda(x-p)/\eps} Q(p).
+\end{equation}
+The same decay estimate holds for $\widehat Q$.
+
+If $Q(p)\le c_*$ at some $p\in[c,b]$, possibly $p=b$, then
+for every $x\in[c,b]$ and $v\ne0$,
+\begin{align}
+ \max_{\nu=\pm1}\|(U_xY(x)^{-1})^\nu-I\|
+   &\le C(\eps+Q(x)),\label{eq:recovery}\\
+ \left|\eps\log\frac{\|U_xv\|}{\|Y(x)v\|}\right|
+   &\le C\eps^2+\eps\log(1+C Q(x)).\label{eq:log}
+\end{align}
+With $\widehat Q$ in place of $Q$,
+\eqref{eq:recovery}--\eqref{eq:log} hold throughout $[c,b]$
+without any smallness assumption. For either measurement,
+using $B(x)$ in place of $P(x)$ at the output in
+\eqref{eq:predict} removes the term $C\eps$ in \eqref{eq:recovery}.
+
+If $Q(p)\le c_*$ and $c\le p\le x\le b$, then for each
+$q=q_j$, including $q=n$,
+\begin{equation}\label{eq:volume-ratio}
+ \frac{\|\wed q U_x\|}{\|\wed q U_b\|}
+ =\frac{J_q(x)}{J_q(b)}
+ \exp\left(-\frac{S_q(b,x)}{\eps}
+   +\int_x^b\Re\tr D_{1:q,1:q}(t)\dd t\right)
+ \big(1+O(\eps+Q(x))\big).
+\end{equation}
+If $Q(p)\le c_*$ and $c\le p\le x\le b$, the singular values
+of the blocks $H_i(x)R_i$ are strictly ordered across groups.
+At each proper cut the ratio of the smallest preceding to the
+largest following singular value is at least $1/(C Q(x))>1$.
+For specified rows, if $\widehat Q(p)\le c_*$ and
+$c\le p\le x\le b$, both \eqref{eq:volume-ratio} and this
+strict ordering hold with $\widehat Q$ in place of $Q$.
+\end{theorem}
+
+\begin{proof}
+We pass from terminal measurements to rows of $X$, estimate
+the triangular factors and then compare singular values.
+
+\step{Step 1. Volume of the leading rows.}
+From \eqref{eq:decay}, multiplying by
+$\|V_i(p)\|\|V_l(p)^{-1}\|$ for $i>j\ge l$ and maximizing gives
+$\chi_j(x)\le C e^{-\lambda(x-p)/\eps}\chi_j(p)$.
+This proves \eqref{eq:Qdecay} for both choices.
+For $q=q_j$ let $w_j$ be the volume of $X_{\le j}$ and put
+$D_j^V(x)=|\det V_{\le j}(x)|$. By \eqref{eq:blocks},
+\begin{equation}\label{eq:detV}
+ \log D_j^V(x)=\frac{S_q(x,c)}{\eps}
+ -\int_c^x\Re\tr D_{1:q,1:q}(t)\dd t+O(\eps).
+\end{equation}
+We have $W_j^b=D_j^V(b)w_j$, since the first $q$ rows undergo
+a shear of determinant one at $b$. As $X=B(c)^{-1}U_c$,
+\begin{equation}\label{eq:wbound}
+ \frac{\|\wed q X\|}{w_j}\le C e^{\widehat\gamma_j/\eps}.
+\end{equation}
+
+To use $\gamma_j$ instead, consider the exterior matrix
+$\wed q(V(x)X)$. The row indexed by the first $q$ coordinates
+has norm $D_j^V(x) w_j$. For $k\ge1$ the part with $k$ indices
+after the cut has norm bounded by
+\begin{equation}\label{eq:other}
+ D_j^V(x)\,\chi_j(x)^k\|\wed q X\| .
+\end{equation}
+Indeed the product of the largest $q-k$ singular values of
+$V_{\le j}$ is at most $D_j^V\|V_{\le j}^{-1}\|^k$.
+At $b$ the full exterior norm is at least
+$C^{-1} D_j^V(b)e^{-\gamma_j/\eps}\|\wed q X\|$ by \eqref{eq:costs},
+\eqref{eq:detV} and boundedness of the frames. Thus the ratio
+of \eqref{eq:other} to this norm is at most
+$C e^{\gamma_j/\eps}\chi_j(b)^k\le C Q(b)$ for $Q(b)\le1$.
+If $Q(p)\le c_*$ for some $p\in[c,b]$, then
+$Q(b)\le C c_*$ by \eqref{eq:Qdecay}. For $c_*$ sufficiently
+small these parts together account for at most half the norm.
+The leading row then gives
+\eqref{eq:wbound} with $\gamma_j$. We use this notation below,
+with the same proof for $\widehat\gamma_j$.
+\step{Step 2. The two cuts for row replacement.}
+For $i>j$ write the projection of $X_i$ onto the span of
+$X_{\le j}$ as $C_{i,j}X_{\le j}$. Replacing a single row of
+$X_{\le j}$ by a row of $X_i$ gives
+\begin{equation}\label{eq:replace}
+ \|C_{i,j}\|\le C\|\wed{q_j}X\|/w_j .
+\end{equation}
+Indeed, the inner product of the new exterior row with the
+old one has modulus equal to the corresponding coefficient
+modulus times $w_j^2$, while the new row has norm at most
+$\|\wed{q_j}X\|$.
+
+Write $L=L(X)$. The last block of columns of $C_{i,j}$ is
+$L_{ij}$. To see this, expand $X_i$ in the mutually orthogonal
+row spaces of $\mathcal R_k(X)$. Projection retains the terms
+$k\le j$, and conversion back to $X_{\le j}$ is unit block
+lower triangular. For the inverse, use
+$\mathcal R_i(X)=X_i-C_{i,i-1}X_{<i}$. The blocks of
+$-C_{i,i-1}$ are exactly $(L^{-1})_{ij}$ for $j<i$.
+These two choices of cut are illustrated in Figure~\ref{fig:rows}.
+By \eqref{eq:wbound} and \eqref{eq:replace},
+\begin{align}
+ \|V_i L_{ij} V_j^{-1}\|
+    &\le C e^{\gamma_j/\eps}\chi_j(x),\notag\\
+ \|V_i (L^{-1})_{ij} V_j^{-1}\|
+    &\le C e^{\gamma_{i-1}/\eps}\chi_{i-1}(x).\label{eq:two-cuts}
+\end{align}
+\input{figures/rows}
+Thus $Z=VLV^{-1}$ satisfies
+$\|Z-I\|+\|Z^{-1}-I\|\le C Q(x)$ even when $Q(x)$ is large.
+By \eqref{eq:identity},
+\[
+ U_xY(x)^{-1}=(B(x)P(x)^{-1})(P(x)ZP(x)^{-1}).
+\]
+The first factor and its inverse differ from $I$ by $O(\eps)$.
+The second and its inverse differ from $I$ by $O(Q(x))$.
+This gives \eqref{eq:recovery}. Both norms of the product and
+its inverse are at most $(1+C\eps)(1+C Q(x))$, proving
+\eqref{eq:log}. With output frame $B$ the ratio is $BZB^{-1}$.
+
+\step{Step 3. Volumes and singular values.}
+Suppose $Q(p)\le c_*$ and $p\le x\le b$. Then
+$Q(b)\le C Q(x)$ and $Q(x)\le C c_*$ by \eqref{eq:Qdecay}.
+The same bounds hold for $\widehat Q$ if $\widehat Q(p)\le c_*$.
+For small enough $c_*$, \eqref{eq:wbound} and \eqref{eq:other}
+show that the part beyond the leading exterior row at $x$ costs
+$O(Q(x))$ relative to that row. Multiplication by $\wed q B(x)$
+maps its coordinate vector to a wedge of norm
+$J_q(x)+O(\eps)\ge c'>0$. Thus
+\[
+ \|\wed q U_x\|=J_q(x)D_j^V(x) w_j
+                   (1+O(\eps+Q(x))).
+\]
+For $q=n$ this follows directly with $w_\ell=|\det X|$.
+Taking the ratio at $x$ and $b$ gives \eqref{eq:volume-ratio}
+by \eqref{eq:detV} and $Q(b)\le C Q(x)$.
+
+Let $s_j$ be the smallest singular value of $X_{\le j}$.
+For $i\le j$ the least singular value of $\mathcal R_i(X)$
+is at least $s_j$. A unit row combination in that block,
+after subtracting earlier rows, has coefficient norm at least
+one in $X_{\le j}$. For $l>j$,
+\[
+ \|\mathcal R_l(X)\|\le s_j\|\wed q X\|/w_j .
+\]
+Indeed rotate the first $q$ rows unitarily to be orthogonal,
+with last row of length $s_j$. Replace that row by a unit
+combination of rows of $X_l$. Its new volume is at most
+$\|\wed q X\|$ and at least $w_j/s_j$ times the length
+remaining after projection off all rows preceding block $l$.
+Taking the supremum gives the bound. Multiplication by the
+corresponding blocks of $V$ now bounds the ratio of any later
+to any earlier singular value by
+$C\chi_j(x)e^{\gamma_j/\eps}\le C Q(x)$. With specified rows
+we use \eqref{eq:wbound} directly and obtain $C\widehat Q(x)$.
+Decreasing $c_*$ gives strict ordering on $[p,b]$ under the
+respective test at $p$. The lists combine on all of $[c,b]$
+because the row spaces of the blocks of
+$\diag(H_i)R=V(x)\mathcal R(X)$ are mutually orthogonal.
+\end{proof}
+\subsection{Sufficient margins and quadrature for simple pairs}
+The quantities $\chi_j$ can be used as measured, or bounded
+by the integrated gaps. We now quantify the difference between
+a general group and a real line or conjugate pair.
+
+\begin{corollary}\label{cor:margins}
+Let $r$ be the largest group size in Lemma~\ref{lem:graph}.
+Put $\Delta=\eps^{1/(r+1)}$ for $r\ge2$ and $\Delta=\eps$
+for $r=1$. For $c\le x\le b$,
+\begin{equation}\label{eq:rough}
+ \chi_j(x)\le \exp\big((-G_j(x)+C\Delta)/\eps\big).
+\end{equation}
+For real $A$ with two bounded continuous derivatives on $[c,b]$,
+pairwise distances between eigenvalues uniformly positive, and
+groups consisting of real lines or conjugate pairs, one has
+$\chi_j(x)\le C e^{-G_j(x)/\eps}$. In this case choose a complex
+eigenbasis $P$ with conjugate columns in each pair and bounded
+$P,P^{-1},P',P''$. Compute $R$ in this frame by
+\eqref{eq:predict}. With $\lambda_l$ in column order, put
+\begin{equation}\label{eq:phase}
+ Y(x)=P(x)F(x)R,\qquad
+ F(x)=\diag_l\exp\left(-\int_x^b
+       \left(\frac{\lambda_l(t)}{\eps}-D_{ll}(t)\right)\dd t\right).
+\end{equation}
+For this $Y$, \eqref{eq:recovery}--\eqref{eq:log} hold for all
+$x\in[c,b]$ and $v\ne0$ if $Q(p)\le c_*$ at some $p\in[c,b]$.
+They hold on the same interval with $\widehat Q$ in place of
+$Q$ without a smallness test.
+
+Write $\nu_i$ for the common real part in group $i$.
+For $c\le p\le x\le b$, if $Q(p)\le c_*$ or
+$\widehat Q(p)\le c_*$, then
+\begin{align}
+ \eps\log\|U_xv\|&=\max_i\left(\eps\log\|R_i v\|
+                 -\int_x^b\nu_i(t)\dd t\right)+O(\eps)
+                  &&(v\ne0),\label{eq:max}\\
+ \eps\log\|\wed k U_x\|&=\eps\log\|\wed k U_b\|-S_k(b,x)+O(\eps)
+                  &&(1\le k\le n).\label{eq:partial}
+\end{align}
+\end{corollary}
+\begin{proof}
+Each block $\Lambda_i$ is uniformly Lipschitz. For block size
+$r_i\ge2$ apply Theorem~\ref{thm:main} to \eqref{eq:blocks},
+using $m=r_i$ and viewing the last two terms as an $O(\eps)$
+perturbation. The perturbation costs $O(\eps^{2/(r_i+1)})$
+in the scaled logarithm, within the error
+$O(\eps^{1/(r_i+1)})$. The same holds backwards with the
+negative generator in reversed time. A scalar costs $O(\eps)$.
+On the two sides of cut $q_j$ the upper rates are
+$\alpha_{q_j+1}$ forward and $-\alpha_{q_j}$ backward. This
+proves \eqref{eq:rough}.
+
+For the simple spectrum, construct the eigenbasis as in Step~1
+of Lemma~\ref{lem:graph} on individual eigenlines. A second
+derivative of the projections is bounded by differentiating
+the resolvent again. After division by
+$\exp(\int_c^x\nu_i/\eps)$ the leading generator is
+skew-Hermitian and the other terms in the unscaled derivative
+are bounded. This proves the sharper estimate for $\chi_j$ in
+both directions of propagation. For any other admissible frame
+$P S$ with $S=\diag(S_i)$, the corresponding solution of
+\eqref{eq:riccati} is $S^{-1}KS$ by substitution and uniqueness.
+Then $V_i(x)$ becomes $S_i(x)^{-1}V_i(x)S_i(c)$, so $\chi_j$
+changes by at most bounded factors.
+
+Within a pair the substitution $I+\eps T$ with $T_{ll}=0$ and
+$T_{lk}=D_{lk}/(\lambda_l-\lambda_k)$ for $l\ne k$ removes the
+off-diagonal part of $-D_{ii}$ up to $O(\eps)$ in the unscaled
+derivative. Indeed the commutator with the diagonal eigenvalue
+matrix gives the off-diagonal part of $D_{ii}$, and $T,T'$ are
+bounded. The two diagonal evolutions have equal modulus by
+conjugacy. Hence conjugating the residual by that evolution
+preserves its $O(\eps)$ norm. Integration and the two end changes
+give $H_i(x)=(I+O(\eps))F_i(x)$, also valid directly on a line.
+The error thus acts on the left and preserves the bounds in
+\eqref{eq:recovery}--\eqref{eq:log}.
+
+Under either test at $p$, the corresponding quantity in
+\eqref{eq:Q} is bounded on $[p,b]$ by \eqref{eq:Qdecay}.
+Taking norms in \eqref{eq:phase} and using \eqref{eq:log}
+gives \eqref{eq:max}. For
+\eqref{eq:partial}, use the group ordering in
+Theorem~\ref{thm:recovery} at $x$ and $b$. Each singular value
+of row block $i$ changes by the factor
+$\exp(-\int_x^b\nu_i/\eps)$ up to bounded factors. The end
+frames and their inverses are bounded. Taking the largest $k$
+singular values proves the result even when $k$ cuts a pair.
+\end{proof}
+
+For a fixed margin $\sigma>0$, $\gamma_j\le G_j(p)-\sigma$
+at all cuts gives $Q(x)\le e^{-3\sigma/(4\eps)}$ on $[p,b]$
+for small $\eps$.
+Indeed $\gamma_j\ge-C\eps$ by \eqref{eq:detV} and
+\eqref{eq:other}, since $\chi_j(b)\le C$ by
+\eqref{eq:decay} at $p=c$. The same lower bound for $\widehat\gamma_j$
+follows from \eqref{eq:wbound}. Thus \eqref{eq:rough} gives
+the stated bound on $Q$. The ratios across successive
+groups of singular values in Theorem~\ref{thm:recovery} are
+therefore at least $e^{\sigma/(2\eps)}$. With output frame
+$B$ the error in \eqref{eq:recovery} is $O(e^{-\sigma/(2\eps)})$.
+The same conclusions hold under
+$\widehat\gamma_j\le G_j(p)-\sigma$ at every cut, using
+$\widehat Q$ throughout.
+For example, if
+$\eps\log\|\wed{q_j} U_b\|=S_{q_j}(b,a)+o(1)$ in
+\eqref{eq:class}, taking the bound from Theorem~\ref{thm:main}
+for $M_j$ gives $\gamma_j=o(1)$ and permits any fixed $p>c$.
+
+For a transverse hit the required margin can be much smaller.
+If $Q(p)=O(\eps)$ or $\widehat Q(p)=O(\eps)$, the error in
+\eqref{eq:log} is bounded by $h=C\eps^2$ throughout $[p,b]$.
+Assume $\|U_xv\|<1$ for $a<x\le a_0$, $f<0$ on $[a_0,p]$
+and $\sym A\ge\kappa I$ on $[p,b]$. If a hit exists, any $z\in[p,b]$ with
+$\|Y(z)v\|=1$ gives
+\begin{equation}\label{eq:return}
+ x_e=z+O(\eps^2),\qquad T_e=T(z)+O(\eps),\qquad
+ w(x_e)=Y(z)v+O(\eps).
+\end{equation}
+For the direction combine \eqref{eq:clock} and \eqref{eq:recovery}.
+By Proposition~\ref{prop:hit}, $p+h/\kappa\le z\le b-h/\kappa$
+already ensures existence. This includes every $z$ a fixed
+positive distance from both endpoints.
+
+For lines and simple pairs in Corollary~\ref{cor:margins},
+a sufficient condition for $Q(p)=O(\eps)$ is that at every cut
+\begin{equation}\label{eq:margin}
+ G_j(p)-(\gamma_j)_+\ge\eps\log(1/\eps)-C_0\eps
+\end{equation}
+with fixed $C_0$. For $r\ge2$ in general, $C\Delta$ suffices
+on the right with $C$ large. Both criteria give
+$\widehat Q(p)=O(\eps)$ when applied to $\widehat\gamma_j$.
+
+If we assume only $(\gamma_j)_+\le G_j(p)+C_0\Delta$ at
+each cut and $Q(b)\le c_*$, then \eqref{eq:rough} and
+\eqref{eq:log} give an $O(\Delta)$ error in the scaled logarithm
+on $[p,b]$. For this error bound with specified rows it suffices
+that $(\widehat\gamma_j)_+\le G_j(p)+C_0\Delta$ at each cut.
+This specified-row error estimate needs no test at $b$.
+To infer strict ordering on $[p,b]$ from
+Theorem~\ref{thm:recovery}, we use $Q(p)\le c_*$ or
+$\widehat Q(p)\le c_*$.
+
+Under \eqref{eq:class} choose $N$ in \eqref{eq:degree} so that
+$U_*=T_{1,N}(b,a)$ satisfies $\|U_*-U_b\|\le e^{-(2ML+1)/\eps}$.
+For $\widetilde U_x=U(x,b)U_*$, the bounds on $U(x,b)$ and
+$U_x^{-1}$ give
+\[
+ \max\{\|\widetilde U_x U_x^{-1}-I\|,\ \|U_b^{-1}U_*-I\|\}
+ \le e^{-1/\eps}.
+\]
+Use $R_*=\mathcal R(P(b)^{-1}U_*)$ in place of $R$ in
+\eqref{eq:predict}, or in \eqref{eq:phase} under its hypotheses,
+and denote the predictor by $Y_*$. Let $z_*\in[p,b]$ satisfy
+$\|Y_*(z_*)v\|=1$.
+
+Since $\widetilde U_x=U_x(U_b^{-1}U_*)$, it is invertible at
+$c$ and solves the same equation on $[c,b]$. Theorem~\ref{thm:recovery}
+applies with $M_j$ enlarged by $(1+e^{-1/\eps})^{q_j}$.
+Right multiplication by $U_b^{-1}U_*$ changes both largest
+volumes and specified row volumes by factors $1+O(e^{-1/\eps})$.
+Thus each loss changes by $O(\eps e^{-1/\eps})$ and any
+smaller fixed margin persists. If $Q(p)=O(\eps)$ or
+$\widehat Q(p)=O(\eps)$, the corresponding estimate persists
+as well. By \eqref{eq:recovery}--\eqref{eq:log} and
+$\|\widetilde U_xv-U_xv\|\le e^{-1/\eps}\|U_xv\|$ we then have
+$|f(z_*)|\le h=C\eps^2$ and $\|U_{z_*}v-Y_*(z_*)v\|=O(\eps)$.
+Retain the early exclusion and outward bound for the true
+solution. If a true hit exists or
+$p+h/\kappa\le z_*\le b-h/\kappa$, then
+\eqref{eq:return} holds for the true $x_e,T_e,w(x_e)$ with
+$z,Y$ replaced by $z_*,Y_*$.
+
+\subsection{Sharpness of the recovery margins}
+Two examples show how a projection discarded at $b$ can affect
+the first return at an earlier point. Use $[a,b]=[-1,1]$, $c=0$,
+$\eps T'=1$, the exact $M_j=\|\wed{q_j}U(0,-1)\|$ and
+$P=I$, $K=0$ on $[0,1]$.
+
+\begin{example}\label{ex:shear}
+For $u,r_0>0$ let
+\begin{equation}\label{eq:shear}
+ U_x=e^{(x-u)/\eps}
+ \begin{pmatrix} e^{(x-r_0)/\eps}&0\\1&1\end{pmatrix}
+ \qquad(0\le x\le1).
+\end{equation}
+Thus $A=\diag(2,1)$, $G_1(x)=x$ and $\chi_1(x)=e^{-x/\eps}$.
+The prediction $Y$ drops the lower left entry.
+
+To realize \eqref{eq:shear} smoothly take
+$A=f I+h E_{11}+\eps\psi E_{21}$ on $[-1,0]$, where $E_{ij}$
+are matrix units. Choose smooth $f,h$ with integrals $-u,-r_0$,
+respectively, both equal to one near zero and each first
+nonpositive and then nonnegative. Take $f$ strictly negative
+and $h$ zero through $-1/2$. Use a smooth nonnegative $\psi$
+of integral one supported inside $(-3/4,-1/2)$. Thus the shear
+is complete before $h$ acts. The primitive of $f$ from $-1$
+is bounded above by a negative constant from the start of the
+shear, and that of $h$ is nonpositive. This excludes earlier
+returns. The construction is uniform for $u,r_0$ in compact
+subsets of $(0,\infty)$.
+
+For $0<p<u<r_0<1$ we have $\gamma_1=r_0+O(\eps)$.
+For input $e_1$ the predicted hit is at $(u+r_0)/2$ whereas the
+true norm $e^{(x-u)/\eps}(1+e^{2(x-r_0)/\eps})^{1/2}$ first
+reaches one at $u+o(1)$. The difference $r_0-p$ can be arbitrarily
+small. Even with $p=u=r_0$, the relative vector error at $p$,
+measured against the true image, is $1/\sqrt2$.
+
+For $0<p<u<1<r_0<2-u$ the second row dominates at both $0$
+and $1$. Now $Q(b)\to1$ but
+$\widehat\gamma_1=r_0+O(\eps)$ and
+$\eps\log\widehat Q(p)=r_0-p+O(\eps)$. At $p$,
+\[
+ \eps\log\frac{\|U_pv\|}{\|Y(p)v\|}
+ =\begin{cases}
+ \phantom{-}(\eps/2)\log(1+e^{2(r_0-p)/\eps}),&v=e_1,\\
+ -(\eps/2)\log(1+e^{2(r_0-p)/\eps}),&v=e_1-e_2.
+ \end{cases}
+\]
+The two limits are $\pm(r_0-p)$. Thus the coefficient of
+$\eps\log(1+C\widehat Q)$ in \eqref{eq:log} is sharp for both signs.
+
+Finally take $0<p<1$, $h_0=\eps^\mu$, $\mu>0$, and
+\[
+ r_0=p+\eps\log h_0,\qquad
+ u=p+\frac{\eps}{2}\log\frac{2}{1+h_0^2},\qquad
+ v=\frac{(-h_0,1)^T}{\sqrt{1+h_0^2}}.
+\]
+Then $\gamma_1=r_0+O(\eps)$, $Q(p)\asymp h_0$, and
+$\|U_pY(p)^{-1}-I\|=h_0$. The predicted hit is at $p$.
+The true first hit is at $p+\eps t$, where
+\[
+ e^{4t}+(1-h_0)^2e^{2t}=2,\qquad t=h_0/3+O(h_0^2).
+\]
+The left side is strictly increasing with derivative six at
+$t=h_0=0$. Thus a coefficient $\mu<1$ of $\eps\log(1/\eps)$
+in \eqref{eq:margin} does not suffice for \eqref{eq:return}
+uniformly up to the left endpoint of recovery.
+\end{example}
+For a larger group the first mechanism in
+Theorem~\ref{thm:examples} changes the required order of the
+margin. In the next example the integrated gap exceeds the loss
+by a positive multiple of $\Delta$, yet the error in position
+also has order $\Delta$.
+
+\begin{example}\label{ex:pulse}
+Fix $0<p<1$ and $r\ge2$. Take the smooth nonnegative
+one-periodic pulse $u$ from Case~1 in the proof of
+Theorem~\ref{thm:examples}, with $m=r$ and $s=1$. It has unit
+integral per period and support inside each period short
+enough for \eqref{eq:pulse}. On $[0,1]$ write
+\[
+ \Delta=\eps^{1/(r+1)},\qquad
+ D_0(x)=J+\Delta^r u(x\Delta/\eps)e_r e_1^T,\qquad
+ \eps F'=D_0 F,\quad F(0)=I_r .
+\]
+The derivative of $D_0$ is uniformly bounded since
+$\Delta^{r+1}=\eps$.
+By the period calculation in Case~1 of that proof,
+\begin{equation}\label{eq:pulse-growth}
+ \eps\log\|F(x)e_1\|=\gamma\Delta x+O(\eps),\qquad
+ \int_0^x\alpha_1(D_0(t))\dd t=\bar a\Delta x+O(\eps),
+ \qquad\gamma>\bar a .
+\end{equation}
+Put $r_0=p-(\gamma+\bar a)\Delta p/2$ and
+$u_0=3p+\gamma\Delta p+C_1\eps$ for a large fixed $C_1$.
+Take
+\[
+ A=3I+\diag(1,D_0(x)),\qquad
+ U_x=e^{(3x-u_0)/\eps}
+ \begin{pmatrix}e^{(x-r_0)/\eps}&0\\ F(x)e_1&F(x)\end{pmatrix}.
+\]
+Use the first coordinate in dimension $r+1$ as input.
+
+As in Example~\ref{ex:shear}, use scalar and first-coordinate
+coefficients of integrals $-u_0,-r_0$ on $[-1,0]$, now equal
+to three and one near zero. After the shear from coordinate
+one to two, add $l(x)J$ on the last $r$ coordinates, with $l$
+smooth of integral zero, supported after the shear and equal to
+one near zero. The extra exponential equals the identity at zero
+and grows at most polynomially in $1/\eps$ earlier by nilpotence.
+The scalar contraction before the shear dominates this growth.
+The joins are smooth because $u$ vanishes near the integers.
+
+The real gap is at least $1/2$ for small $\eps$. At $b$ the
+first row dominates since $1-r_0\to1-p>0$ and
+$\eps\log\|F(1)\|=O(\Delta)$ by Theorem~\ref{thm:main} and
+\eqref{eq:pulse-growth}. Hence $\gamma_1=r_0+O(\eps)$,
+$Q(b)$ is exponentially small and
+\[
+ G_1(p)-\gamma_1=(\gamma-\bar a)\Delta p/2+O(\eps)>0 .
+\]
+Projection at $b$ discards the entire lower left column.
+The predicted position is
+\[
+ (u_0+r_0)/4=p+(\gamma-\bar a)\Delta p/8+O(\eps).
+\]
+At $p$ the actual norm lies between a fixed positive constant
+and $1/2$ by \eqref{eq:pulse-growth} and the choice of $C_1$.
+Since $\sym A\ge I$ on $[0,1]$, the true first hit is at
+$p+O(\eps)$. Thus the error has order $\Delta$ in position
+and $\Delta/\eps$ in time. The logarithmic error in
+\eqref{eq:log} at $p$ has order $\Delta$ as well.
+\end{example}

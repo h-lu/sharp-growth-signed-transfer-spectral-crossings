@@ -1,0 +1,275 @@
+\section{Introduction}
+
+Two Lipschitz matrix functions on $[-1,1]$,
+\[
+ A_1(x)=\diag(x,-x),\qquad A_2(x)=\diag(|x|,-|x|),
+\]
+have the same spectrum at every point. In the equation $\eps y'=A(x)y$
+the transfer from $-1$ to $1$ is the identity for $A_1$ and has norm
+$e^{1/\eps}$ for $A_2$. The integral of the largest real part is one
+in both cases. It overestimates the scaled logarithm of the norm by
+one in the first system. By how much can it \emph{underestimate} growth
+when the eigenspaces move, meet or cease to span the space?
+
+We give a sharp uniform answer for vectors and volumes. Consider the
+transfer matrix
+\begin{equation}\label{eq:system}
+ \eps\partial_x U(x,t)=A(x)U(x,t),\qquad U(t,t)=I_n,
+ \qquad a\le t\le x\le b,\qquad b-a\le L .
+\end{equation}
+The complex $n\times n$ matrix $A$ may depend on $0<\eps<1$ and need
+not have a limit. Write $\alpha_1(B)\ge\cdots\ge\alpha_n(B)$ for the
+ordered real parts of the eigenvalues of $B$, repeated according to
+algebraic multiplicity. Put
+\begin{equation}\label{eq:rates}
+ \sigma_j(B)=\sum_{i=1}^j\alpha_i(B),\qquad
+ S_j(x,t)=\int_t^x \sigma_j(A(u))\dd u,\qquad S=S_1 .
+\end{equation}
+With the Euclidean norm, $\|\wed j U\|$ is the largest factor by
+which $U$ expands a $j$-dimensional volume. It equals the product
+of the $j$ largest singular values, by singular value decomposition.
+
+We use $C^s=C^{k,\beta}$ for $s=k+\beta$ with integer $k\ge0$ and
+$0<\beta\le1$. Thus a $C^1$ bound in this scale means a Lipschitz
+bound. For all $x\in[a,b]$ and $z\in\C$ assume
+\begin{equation}\label{eq:class}
+ \|A\|_{C^s}\le M,\qquad 0<s\le2,\qquad
+ \#\{\lambda\in\spec A(x):|\lambda-z|\le\rho\}\le m,
+\end{equation}
+where $m$ is an integer with $1\le m\le n$, $\rho>0$ is fixed and the count includes multiplicity.
+Taking $m=n$ leaves the spectrum unrestricted. A smaller $m$ limits
+how many roots can come close at once. Their real parts may all agree.
+Define
+\begin{equation}\label{eq:d}
+ d=\eps^{\theta_m(s)},\qquad
+ \theta_m(s)=
+ \begin{cases}
+ \min\{s,1\},&m=1,\\
+ \min\{s/(m+s),1/m\},&2\le m\le n.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:class}, for all sufficiently small $\eps$,
+\begin{equation}\label{eq:upper}
+ \eps\log\|\wed j U(x,t)\|\le S_j(x,t)+C d
+ \qquad (1\le j\le n,\ a\le t\le x\le b).
+\end{equation}
+The constants depend only on $n,m,s,M,L,\rho$. For the evolution of
+$A+E$, with $E$ integrable, the same estimate holds with the original
+$S_j$ and the additional term $C d^{1-m}\int_t^x\|E(u)\|\dd u$.
+
+For $j=n$ the unperturbed left side equals $S_n$. For every
+$n\ge2$, $1\le m\le n$, $0<s\le2$ and $1\le j<n$, there are real
+families satisfying \eqref{eq:class} with fixed bounds and an interval
+$[t,x]$ such that
+\begin{equation}\label{eq:lower}
+ \eps\log\|\wed j U(x,t)\|-S_j(x,t)\ge c d
+\end{equation}
+for some $c>0$ and all small $\eps$. If $n=m\ge2$, a single family
+works for every $j<n$ and its values have no common proper nonzero
+complex invariant subspace. In this dimension a fixed polynomial
+path suffices for $s\ge m/(m-1)$.
+\end{theorem}
+
+In particular, with no spectral restrictions the exponent uses
+$m=n$ even when the exterior space has dimension $\binom nj$
+much larger than $n$. For $m\ge2$ the sharp order at Lipschitz
+regularity is $\eps^{1/(m+1)}$. The improvement with $s$ stops at $s=m/(m-1)$.
+The two obstructions are a sequence of short pulses and the motion
+of a single defective eigenspace. In dimension two the smooth
+example reduces to Joye's moving nilpotent
+\cite[preprint, Section~4, (4.2)--(4.4)]{Joye}. For each mechanism we
+construct a solution whose first return to its entry radius
+precedes the first subsequent zero of $S$ by order $d$.
+
+For a fixed path that reaches multiplicity $m\ge2$ only on a
+null set, Proposition~\ref{prop:null} improves the bound when
+$s\ge m/(m-1)$. The positive part of
+$\eps\log\|\wed j U(x,t)\|-S_j(x,t)$ is then $o(\eps^{1/m})$
+uniformly over all subintervals.
+
+A different estimate applies even to varying paths. A uniform
+bound on the frozen exponentials after removal of their leading
+exponential gives \eqref{eq:upper} with $d=\eps^{s/(1+s)}$
+for $j=1$. Uniform diagonalizability gives this bound for every $j$
+(Corollary~\ref{cor:better}). The proof uses polynomial
+approximation and a choice of metrics of bounded variation
+(Appendix~\ref{app:metric}).
+
+We work with a norm on the original space in which the generator
+acts, up to a small error, as a scalar on each of several mutually
+orthogonal subspaces. Their dimensions give the multiplicities needed
+in every $\sigma_j$. As roots move we can change the grouping at
+bounded cost. In particular no Jordan chains or limiting spectral
+decomposition need to be specified.
+
+\subsection{From volumes to individual solutions}
+The first example shows why even a sharp upper bound leaves a
+question about transfer. In a system with several expanding groups,
+the incident vector may have an exponentially small component in
+one of them. For $\diag(1,-1)$ on an interval of length one,
+input components of sizes $e^{-2/\eps}$ and $1$ give equal output
+sizes. With coupling, the smaller input can itself be a signed or
+complex sum. We keep the signs and phases
+in an ordered expansion of the full matrix. On one partition,
+$O(d/\eps)$ insertions suffice for error at most $e^{-Kd/\eps}$ after
+normalization by $e^{-S_j/\eps}$ in each exterior degree.
+With $O(1/(\eps\log(1/\eps)))$ insertions we obtain error at
+most $e^{-K/\eps}$ relative to the norm of each full nonzero
+image, for any prescribed $K>0$ (Corollary~\ref{cor:degree}).
+
+We also ask what can be inferred from the transfer at one terminal
+section $b$ when the groups have gaps in real part on $[c,b]$.
+In addition to \eqref{eq:class}, suppose $A$ is continuously
+differentiable there with uniformly bounded derivative and
+uniformly positive gaps. Assume that for each cumulative
+dimension $q$ of the groups in decreasing order of real parts,
+\[
+ \eps\log\|\wed q U(b,a)\|=S_q(b,a)+o(1).
+\]
+We prove that on any fixed $[p,b]$ with $c<p<b$ one can subtract
+the projections of the slower terminal rows onto the faster ones,
+then propagate each group separately. For general blocks we
+must first solve a coupled problem with conditions at both $c$
+and $b$ to find the evolution equations within the blocks.
+In appropriate frames the resulting matrix $Y(x)$ satisfies
+$\|U(x,a)Y(x)^{-1}-I\|=O(\eps)$. Thus the approximation works
+even on the kernels of the fastest rows. Theorem~\ref{thm:recovery}
+quantifies the volume loss allowed at each cut. If the system
+is real, each group is a real line or a conjugate pair, and
+the eigenvalues stay uniformly separated, two bounded continuous
+derivatives suffice for propagation by quadrature. With earlier
+hits excluded and a uniform outward radial rate, the error is
+$O(\eps^2)$ in an interior return position and $O(\eps)$ in
+direction and in physical time $T$ when $k=\eps T'>0$ is bounded.
+
+\subsection{Relation to earlier estimates}
+For a common frozen bound $\|e^{uB(t)}\|\le K e^{-\omega u}$
+for $u\ge0$, $\omega\ge0$, and a Lipschitz constant $\ell$ in
+time, Hill and Ilchmann \cite[Theorem~2.1(ii)]{Hill} bound the
+increase in exponential rate by
+$\sqrt{K\ell\log(\min\{2,K\})}$. In fast time $\ell=O(\eps)$
+for a uniformly Lipschitz path. In dimension $m$, a margin $h$
+above a common spectral ceiling allows $K=O(h^{1-m})$ by
+triangularization. Balancing the two costs already gives
+$h=\eps^{1/(m+1)}$. Subtracting the varying spectral abscissa
+can destroy Lipschitz regularity. For instance the eigenvalues
+of $\left(\begin{smallmatrix}0&1\\x&0\end{smallmatrix}\right)$
+are $\pm\sqrt{x}$ for $x\ge0$.
+
+For imaginary spectrum there is a related problem after Fourier
+transformation of hyperbolic systems with time-dependent coefficients.
+Under their hyperbolicity and regularity hypotheses, Kajitani and
+Yuzawa \cite[Theorems~1.7--1.8]{Kajitani} give Gevrey well-posedness
+for indices less than $1+\mu/\nu$, with time H\"older exponent
+$\mu$ and multiplicity bound $\nu$. The reciprocal endpoint
+$\nu/(\nu+\mu)$ is the power of $1/\eps$ in $d/\eps$ for
+$s=\mu$, $m=\nu\ge2$. Colombini and M\'etivier \cite[abstract]{CM}
+distinguish general systems from uniformly diagonalizable ones.
+In particular, for uniformly diagonalizable two-dimensional
+systems with $C^k$ coefficients in time they give the sharp
+Gevrey threshold $1+k$. For their rotating nilpotent block of
+size $m\ge2$ \cite[preprint, Section~2, (2.1)--(2.3)]{CM},
+the logarithm of the amplification at Fourier frequency $\xi$
+has order $|\xi|^{1-1/m}$ over a fixed positive time.
+
+For a fixed matrix $N$ with $N^m=0$, $m\ge2$, Joye
+\cite[Lemma~4.2]{Joye} gives $\eps\log\|U\|\le C\eps^{1/m}$
+for the generator $P(t)^{-1}NP(t)+\eps B(t)$ on $[0,1]$,
+where $P$ is continuously differentiable and invertible and
+$B$ is continuous. H\"oller, Read and Harris
+\cite[Section~I, (2)]{Holler} study a class of loops in the
+similarity orbit of a single Jordan block of size $m$.
+For selected initial states they obtain a term of order
+$T^{1-1/m}$ in the logarithm of the multiplier after one circuit,
+with $T=1/\eps$. They credit Joye for this power.
+Theorem~\ref{thm:main} estimates growth along arbitrary paths
+satisfying \eqref{eq:class} against the varying sums
+\eqref{eq:rates}. The same root count in the original dimension
+applies to every exterior degree. For $n=m\ge2$ the examples
+in Theorem~\ref{thm:examples} attain the order of the excess at
+all proper degrees simultaneously and give the first-return advance.
+
+For two real rates meeting with a single eigenline, Kaklamanos,
+Kuehn, Popovi\'c and Sensi
+\cite[Assumption~1 and Theorem~1, (20)--(22)]{KKPS} propose
+entry--exit balances in which the angular dynamics prescribe
+a switch at the meeting or after a delay. Their six numbered
+conditions allow the rates to meet at a common zero. In this
+case the prescribed balance can miss the first return.
+In the first example of \cite[Proposition~3.8, (3.23)--(3.25)
+and Appendix~A]{Lu}, the linearized rates are $x$ and $2x$
+and the system includes a localized cubic term. For entry
+$y(-1)=\delta e_2$ with small fixed $\delta>0$, switching at
+zero gives $1/\sqrt{2}$. The first return tends to $1$ and
+both eigendirections contribute there. In the second example the slower direction
+causes the return while the faster component is exponentially small.
+Borsotti \cite[Remark~1 and Section~3]{Borsotti} treats multiple
+scalar branches with fixed nilpotent parts and distinguishes
+early returns from delayed exit.
+
+In \cite[Theorem~2.5 and Corollary~3.7]{Lu}
+we studied nonlinear passage with evolving slow variables in
+arbitrary finite dimension. There the leading eigenvalues near
+the ends are simple and real, and the bound in \cite[(2.5)]{Lu} excludes
+return by the complementary modes alone. The argument uses
+signed transfer and, near cancellation, a solution with mixed
+boundary conditions. It allows an interior without gaps,
+using a subexponential bound for the normalized evolution
+\cite[(3.2)]{Lu}. A continuum of limiting exits for one input
+already occurs in \cite[Corollary~7.5]{Lu}. Here we give a
+uniform volume test for several outgoing groups of arbitrary
+ranks, any of which may cause the first return. We also exhibit
+simultaneous suppression in several groups for one fixed input
+and quantify the delay windows, even when every exterior norm
+attains its predicted leading growth.
+
+In \cite[Construction~4.1, (4.1)--(4.2)]{Lu} we expanded the
+entire normalized block propagator on every subinterval by
+ordered integrals. In a uniformly bounded frame with bounded
+inverse, the generator there has scalar plus skew-symmetric
+blocks and $O(\eps)$ coupling. For the estimates in
+\cite[Theorem~4.3, (4.6)]{Lu}, the scalar rates $\lambda_i$
+have a common $C^{r+1}$ bound for a fixed integer $r\ge1$ and
+satisfy $\max_{0\le k\le r}|(\lambda_i-\lambda_j)^{(k)}(x)|\ge c>0$
+for every $x$ and $i\ne j$. This permits mergers of finite order.
+For \eqref{eq:system} we interpolate from a piecewise constant
+approximation to $A$ in the original coordinates. Theorem~\ref{thm:disk}
+gives a bound on a complex disk in the interpolation parameter,
+with one partition for all subintervals and exterior degrees.
+
+For a graded system with distinguished extreme real slopes,
+the proof of \cite[Theorem~6.5, Step~1]{Lu} rescales a central
+group of dimension $n_c$ at spatial scale $\alpha$.
+With $\eta=\eps/\alpha^2$, the cost of a new triangularization
+at each cut leads to a margin of order
+$(\eta\log(1/\eta))^{1/(n_c+1)}$ above the spectral abscissa.
+Applied to the rescaled group alone with $m=n_c\ge2$,
+Theorem~\ref{thm:main} gives a margin of order $\eta^{1/(n_c+1)}$
+under a uniform Lipschitz bound. We compare successive norms at
+bounded cost and return to Euclidean norms only at the two endpoints.
+
+\par\noindent\textbf{Organization.}
+Section~\ref{sec:expansion} reduces signed approximation to a
+complex parameter estimate. In Section~\ref{sec:proof} we construct
+norms from resolvent moments and control their changes as roots
+regroup. Section~\ref{sec:sharp} proves sharpness and gives the
+improvements for exceptional multiplicities and bounded frozen
+exponentials, with the metric argument in Appendix~\ref{app:metric}.
+Sections~\ref{sec:return} and~\ref{sec:recovery} use the bounds
+to locate a first hit and justify the terminal row projections.
+In Section~\ref{sec:mergers} we exhibit coalescing crossings at
+which all the leading volumes are attained and one fixed input
+can suppress arbitrarily many faster groups.
+
+\par\noindent\textbf{Conventions and notation.}
+We use complex Euclidean spaces, or their real forms for real data.
+The norm on a matrix is the induced operator norm,
+$B^*$ is the adjoint and $\sym B=(B+B^*)/2$.
+For backward propagation we use $U(t,x)=U(x,t)^{-1}$.
+We set $\log 0=-\infty$ and $r_+=\max\{r,0\}$. Constants denoted by $C$ and $c$ can
+change from one occurrence to the next. All estimates are uniform
+with the stated bounds and strict margins fixed.
+We write $u\asymp v$ for nonnegative quantities when
+$c v\le u\le C v$ with $c>0$.

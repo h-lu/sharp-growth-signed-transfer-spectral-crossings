@@ -1,0 +1,291 @@
+\section{Sharpness and the role of frozen transients}\label{sec:sharp}
+
+The growth left over after subtracting $S_j$ can come from
+oscillations on a short scale or from the motion of a defective
+eigenspace along a fixed smooth path. We establish the lower
+bounds in Theorem~\ref{thm:main} and identify two conditions
+under which the upper bounds improve.
+
+\subsection{Two mechanisms for the lower bound}
+For a unit incident vector, its first return to the unit sphere
+can occur before the first subsequent zero of $S$. We construct
+the lower examples so that the difference between the two
+positions also has the sharp order $d$.
+
+\begin{theorem}\label{thm:examples}
+For $n=m\ge2$ and every $0<s\le2$ there is a real family
+satisfying \eqref{eq:class} on $[-1,3/2]$, with no common
+proper nonzero invariant subspace over $\C$ for each small
+$\eps$, such that \eqref{eq:lower} holds on $[-1,1]$
+simultaneously for $1\le j<m$. There are constants
+$K>0$ and $\gamma>\bar a\ge0$ such that, uniformly in $x$,
+\begin{align}
+ \eps\log\|U(x,-1)e_1\|
+   &=K(x^2-1)/2+\gamma d(x+1)+O(\eps),\label{eq:actual}\\
+ S(x,-1)&=K(x^2-1)/2+\bar a d(x+1)+O(\eps).\label{eq:frozen}
+\end{align}
+The first zeros $x_e,x_\alpha$ after $-1$ of the respective
+left sides satisfy
+\begin{equation}\label{eq:advance}
+ x_e=1-2\gamma d/K+O(\eps),\qquad
+ x_\alpha-x_e=2(\gamma-\bar a)d/K+O(\eps).
+\end{equation}
+For $s\ge m/(m-1)$ the family can be a fixed polynomial.
+\end{theorem}
+
+\begin{proof}
+Write $A=KxI+A_0$ and remove the scalar exponential throughout
+the constructions. The scalar term adds $jK(x^2-1)/2$ to
+both $\eps\log\|\wed j U(x,-1)\|$ and $S_j(x,-1)$. Let $J$ have ones on the superdiagonal
+and zeros elsewhere, $E=e_m e_1^T$ and
+$\Delta=\diag(1,d,\ldots,d^{m-1})$. We give the two constructions
+and then compare their exterior powers.
+
+\step{Case 1. $s<m/(m-1)$.}
+Put $h=\eps/d$ and
+\[
+ A_0(x)=J+d^m u((x+1)/h)E .
+\]
+Here $u$ is a smooth nonnegative one-periodic function, supported
+in a short interval inside each period and of integral one per
+period. Since $d^m=h^s$, the $C^s$ bounds follow by scaling,
+including the seminorm of the first derivative for $s>1$.
+An invariant subspace common to these matrices is invariant
+under $J$ and $E$. If nonzero, it contains $e_1$ by application
+of powers of $J$, then $Ee_1=e_m$ and hence all coordinate vectors.
+
+The substitution $y=\Delta v$, $t=(x+1)/h$ after scalar removal
+gives $v'=(J+u(t)E)v$. Its period matrix $P$ satisfies entrywise
+\[
+ P\ge e^J+\int_0^1 e^{(1-t)J}u(t)E e^{tJ}\dd t
+\]
+by nonnegativity of the remaining ordered integrals. Each entry
+of the integral is positive, and its trace is
+$e_1^T e^J e_m=1/(m-1)!$. Hence the spectral radius $e^\gamma$
+is at least $\tr P/m\ge 1+1/m!$. There is a positive eigenvector
+for this radius. Indeed $v\mapsto Pv/\|Pv\|_1$ has a fixed point
+on the probability simplex by Brouwer's theorem. It is positive,
+and the maximum norm weighted by its coordinates bounds the
+spectral radius by its eigenvalue.
+
+After the first period $Pe_1$ lies between two positive multiples
+of this eigenvector. After $k\ge1$ periods each component is
+therefore comparable to $e^{k\gamma}$. Evolution over a fraction
+of a period is bounded and preserves the lower bound on the first
+component, also in the first period. Since $\Delta$ leaves that
+component unchanged, this proves \eqref{eq:actual}. The characteristic
+polynomial of $A_0$ is $z^m-d^m u(t)$. Thus
+$\alpha_1(A_0)=d u(t)^{1/m}$, and an incomplete period costs
+$O(dh)=O(\eps)$ in \eqref{eq:frozen}. By H\"older's inequality
+$\int_0^1 u^{1/m}\le|\operatorname{supp}u\cap[0,1]|^{1-1/m}$.
+Choose the support so short that
+\begin{equation}\label{eq:pulse}
+ \bar a=\int_0^1u(t)^{1/m}\dd t,\qquad
+ (m-1)^2\bar a<\log(1+1/m!).
+\end{equation}
+
+\step{Case 2. $s\ge m/(m-1)$.}
+Take $P(x)=I-(x+1)E$ and $A_0=PJP^{-1}$. Since $E^2=0$,
+$A_0$ is polynomial. At $-1$ the invariant subspaces of $J$
+are precisely the initial coordinate spans, as seen by applying
+successive powers to a vector of largest possible last nonzero
+index. For $x>-1$ the map $P(x)$ changes each proper nonzero
+such span. Thus the family is irreducible and $\bar a=0$.
+
+In the frame $P(x)$, \eqref{eq:frame} gives $J+\eps E$.
+Conjugating by $\Delta$ gives $d(J+E)$, where $d=\eps^{1/m}$.
+The matrix $J+E$ is a cyclic permutation. The first component of
+$e^{t(J+E)}e_1$ is positive by the series and asymptotic to
+$e^t/m$ by the roots of unity decomposition, so it is comparable
+to $e^t$ for all $t\ge0$. The full norm is at most $e^t$.
+Both $P(x)$ and $\Delta$ preserve the first component, so taking
+$t=d(x+1)/\eps$ proves \eqref{eq:actual} with $\gamma=1$.
+
+\step{Exterior powers and first zeros.}
+In Case 1 let $\gamma_1\ge\cdots\ge\gamma_m$ be the logarithms
+of the eigenvalue moduli of the period matrix. In Case 2 take
+the ordered real parts of the eigenvalues of $J+E$.
+In both cases $\gamma_1=\gamma$ and $\sum_i\gamma_i=0$ by
+the zero trace of the generator. Thus for $j<m$
+\[
+ \sum_{i=1}^j\gamma_i\ge\frac{m-j}{m-1}\gamma,
+\]
+by averaging the last $m-1$ numbers. In Case 1, over $k$ full
+periods the exterior norm is at least $\exp(k\sum_{i\le j}\gamma_i)$
+by triangularization and the spectral radius bound. A partial
+period has bounded inverse. In Case 2 the corresponding bound
+uses time $2d/\eps$ on $[-1,1]$. The changes of basis and their
+inverses cost $O(\eps|\log d|)=o(d)$ in the scaled logarithm.
+Since $S_j(1,-1)\le 2jd\bar a+O(\eps)$ by \eqref{eq:frozen},
+we have
+\[
+ \eps\log\|\wed j U(1,-1)\|-S_j(1,-1)
+ \ge 2d\left(\frac{m-j}{m-1}\gamma-j\bar a\right)-o(d).
+\]
+The parenthesis is positive for every $j<m$ by \eqref{eq:pulse}
+in Case 1 and by $\bar a=0$ in Case 2.
+
+Choose $K>4(1+\sup\|A_0\|)$. Both quantities in
+\eqref{eq:actual}--\eqref{eq:frozen} decrease strictly on
+$[-1,-1/2]$ and increase strictly on $[1/2,3/2]$, by the signs
+of $\sym A$ there. On the intervening interval both are negative
+for small $\eps$. They are positive at $3/2$. At each zero
+divide by $x+1\ge3/2$ in \eqref{eq:actual} or \eqref{eq:frozen}
+to obtain \eqref{eq:advance}.
+\end{proof}
+
+For $m=2$ the polynomial path in Case~2 of the proof of
+Theorem~\ref{thm:examples} gives precisely Joye's example
+\cite[preprint, Section~4, (4.2)--(4.4)]{Joye} after removal of the scalar
+term. Indeed, with $t=x+1$ and $Q=\diag(1,-1)$,
+\[
+ Q\bigl(A(x)-KxI\bigr)Q^{-1}
+ =Q\begin{pmatrix}t&1\\-t^2&-t\end{pmatrix}Q^{-1}
+ =\begin{pmatrix}t&-1\\t^2&-t\end{pmatrix}.
+\]
+For input $e_1$ at $t=0$, Joye's formula gives the first
+component $\cosh(t/\sqrt\eps)$ on $[0,1]$. The same formula
+holds before conjugation since $Q$ fixes $e_1$ and preserves
+the first coordinate.
+
+\begin{proof}[Remaining lower bounds in Theorem~\ref{thm:main}]
+For $m=1$, first work in dimension two. Let $J_0$ generate
+counterclockwise rotations $R(t)$ at unit speed, and put
+$D=\diag(1,-1)$. For $s\le1$ use
+\[
+ A(x)=J_0+d R(x/\eps)D R(-x/\eps),\qquad 0\le x\le1 .
+\]
+The oscillatory term has increments bounded by
+$Cd\min\{1,|\Delta x|/\eps\}$, so the $C^s$ norm is bounded.
+The eigenvalues are $\pm\ii\sqrt{1-d^2}$, but the generator
+in the rotating frame is $dD$. Hence
+$\eps\log\|U(1,0)e_1\|=d$. Taking instead $d=1/2$ shows why
+equicontinuity matters even when the roots stay a fixed
+distance apart in the complex plane. Their real parts coincide.
+For $s>1$ the constant matrix
+$\left(\begin{smallmatrix}0&2\\0&-1\end{smallmatrix}\right)$
+has $\alpha_1=0$ and $\|U(1,0)e_2\|\to2$.
+
+For $n>m\ge2$ choose $1\le l<m$ with $0\le j-l\le n-m$.
+Adjoin $j-l$ distinct scalar rates above all those in
+Theorem~\ref{thm:examples} and $n-m-(j-l)$ below, separated by
+fixed gaps. Wedging the $l$-dimensional test with all the upper
+directions adds exactly their integrated rates on both sides.
+For $m=1$ make the same extension from the two-dimensional
+example with $l=1$ and $n-2$ additional directions.
+\end{proof}
+
+\subsection{A fixed path with exceptional multiple roots}
+For a fixed path in the regime $d=\eps^{1/m}$ we can localize
+the part of the proof that costs this much.
+
+\begin{proposition}\label{prop:null}
+Suppose $m\ge2$, $s\ge m/(m-1)$ and $A$ in \eqref{eq:class}
+is independent of $\eps$. If the set where some eigenvalue has
+multiplicity $m$ has measure zero, then uniformly for $t\le x$,
+\[
+ \eps\log\|\wed j U(x,t)\|\le S_j(x,t)+o(\eps^{1/m}).
+\]
+\end{proposition}
+\begin{proof}
+In \eqref{eq:mesh} the groups of size $2\le k<m$ together
+contribute $O(\sum_{2\le k<m}(d^{1-k}+d^{-k/s}))=o(d^{1-m})$
+to the integral, by Lemma~\ref{lem:variation}. For each group
+of size $m$ the function
+$|(w_g(A))'|/|w_g(A)|^{1/m}$ is integrable by the same lemma
+and monotone convergence, including at $s=m/(m-1)$. Set the
+quotient to zero where both terms vanish.
+
+The exceptional set is compact by continuity of the multiset
+of roots. Given $\xi>0$, cover it by finitely many intervals
+on which the total integral of these functions, $\|A'\|$ and
+$1$ is less than $\xi$. On their union the proof of
+\eqref{eq:upper} at $R=2$ costs at most $C\xi d+o_\xi(d)$.
+Indeed the integrated $C\eta$ error is $O(\xi d)$, the changes
+of norm cost at most $C\eps\xi d^{1-m}+o_\xi(d)$ and the end
+factors cost $O_\xi(\eps|\log d|)$. On the compact complement
+the disk condition holds with $m-1$ and some positive radius.
+Now $\theta_{m-1}(s)>1/m$. Multiplying subinterval propagators
+and then letting $\xi$ tend to zero proves the assertion.
+\end{proof}
+
+\subsection{Uniformly bounded frozen exponentials}
+A bound on the frozen exponentials can improve the rate even
+at high multiplicity. Assume $A$ is continuous, $\|A\|\le M$ and
+\begin{equation}\label{eq:semigroup}
+ \|e^{u(A(x)-\alpha_1(A(x))I)}\|\le K
+                  \qquad (u\ge0,\ x\in[a,b]).
+\end{equation}
+Defective blocks below the leading real part are allowed.
+For all exterior degrees we use the stronger hypothesis that
+each $A(x)$ is diagonalizable with condition number at most $K$.
+The diagonalizers need not be continuous.
+
+\begin{theorem}\label{thm:semigroup}
+Let $Q$ be piecewise polynomial of degrees at most $p_i$ on
+finitely many intervals, with $\|Q-A\|_\infty\le h\le1$, and let
+$V_\zeta$ be the evolution of $Q+\zeta(A-Q)$. For $|\zeta|\le R$,
+$R\ge1$, and $P_0=\sum_i(1+p_i)$,
+\begin{equation}\label{eq:semibound}
+ e^{-S_j(x,t)/\eps}\|\wed j V_\zeta(x,t)\|
+       \le C\exp(CP_0+C R h/\eps)
+       \qquad (a\le t\le x\le b)
+\end{equation}
+for $j=1$ under \eqref{eq:semigroup}, and for $1\le j\le n$
+under uniform diagonalizability. The constant depends only on
+$n,K,M,L$.
+\end{theorem}
+
+In Appendix~\ref{app:metric} we select a metric near each value
+of $Q$ with total variation $O(P_0)$. For a polynomial path of
+bounded degree we may take $Q=A$ and obtain a bounded normalized
+evolution. For general $Q$, Cauchy's estimate as in \eqref{eq:tail}
+applies with the polynomial background evolution. Choosing the
+degrees and number of pieces also gives the following sharp rates.
+
+\begin{corollary}\label{cor:better}
+Under the respective hypotheses and for the degrees $j$ of
+Theorem~\ref{thm:semigroup}, \eqref{eq:upper} holds with
+\begin{align}
+ d&=\eps^{s/(1+s)}
+ &&\text{if }\|A\|_{C^{k,\beta}}\le M,\quad s=k+\beta,\quad
+        k\ge0,\quad0<\beta\le1,\label{eq:finite}\\
+ d&=\eps(\log(1/\eps))^\tau
+ &&\text{if }\|A^{(k)}\|_\infty\le M L_0^k(k!)^\tau
+         \quad(k\ge0),\quad\tau\ge1.\label{eq:gevrey}
+\end{align}
+For every $1\le j<n$ both orders are sharp even under uniform
+diagonalizability.
+\end{corollary}
+\begin{proof}
+For \eqref{eq:finite}, Taylor polynomials of degree $k$ on
+intervals of length $\eps^{1/(1+s)}$ give $h=O(d)$ and
+$P_0=O(d/\eps)$. For \eqref{eq:gevrey} let
+$p=\lceil\log(1/\eps)\rceil$ and use degree $p-1$ on intervals
+of length $c p^{1-\tau}$. The remainder is at most $M(L_0c)^p$
+since $p!\le p^p$. Thus $h=O(\eps)$ for small fixed $c$ and
+$P_0=O(p^\tau)$. Use \eqref{eq:semibound} with $R=1$.
+
+For the lower bounds take $b_0>1$ and
+\[
+ B=\begin{pmatrix}0&-b_0\\1/b_0&0\end{pmatrix},
+ \qquad A(x)=\eps\omega R(\omega x)B R(-\omega x)
+ \quad (0\le x\le1),
+\]
+where $R(t)$ is the counterclockwise rotation through angle $t$
+and $J_0=R'(0)$ as in Section~\ref{sec:sharp}.1.
+The eigenvalues are imaginary and
+the eigenbases uniformly conditioned. In the rotating frame
+$\eps\omega(B-J_0)$ has positive eigenvalue
+$\eps\omega\sqrt{(b_0-1)(1-1/b_0)}$. A corresponding unit
+eigenvector at entry realizes this rate. Take $\omega=d/\eps$
+in \eqref{eq:finite}. The increments of the $k$th derivative
+are bounded by $C\eps\omega^{k+1}\min\{1,\omega|\Delta x|\}$,
+and $\eps\omega^{1+s}=1$. For
+\eqref{eq:gevrey} take $\omega=c_1(\log(1/\eps))^\tau$.
+The derivatives have norms at most $C\eps\omega(2\omega)^k$,
+and $(2\omega)^k/(k!)^\tau\le e^{\tau(2\omega)^{1/\tau}}$.
+This suffices for small $c_1$. As at the end of
+Section~\ref{sec:sharp}.1, adjoin $j-1$ separated scalar rates
+above the pair and $n-j-1$ below it to obtain degree $j<n$.
+\end{proof}
