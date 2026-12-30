@@ -95,4 +95,4 @@ The reference build uses pdfTeX 1.40.28 / TeX Live 2025, three passes with shell
 
 OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
 
-See [License](LICENSE.md) for CC BY 4.0 and third-party attribution.
+See [License](PAPER-LICENSE.md) for CC BY 4.0 and third-party attribution.
