@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.TerminalReturns",
+  "solution_module": "Groups.TerminalReturns",
+  "theorem_names": [
+    "Crossing.exactRowReturn",
+    "Crossing.truncatedRowReturn",
+    "Crossing.recoveryFromAttainment"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

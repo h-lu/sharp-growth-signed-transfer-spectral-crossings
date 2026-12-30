@@ -1,0 +1,60 @@
+name: Lean formal verification
+on:
+  push:
+    branches: [main]
+    paths: ['formalization/**/*.lean', 'formalization/lean-toolchain', 'formalization/lakefile.toml', 'formalization/lake-manifest.json', 'formalization/comparators/**', 'formalization/metadata/**', 'formalization/formalization.yaml', '.github/workflows/lean.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  comparator:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - config: formalization/comparators/GrowthEvolution.json
+            metadata: formalization/metadata/GrowthEvolution/formalization.yaml
+            request: sc0020261230
+          - config: formalization/comparators/GrowthExpansion.json
+            metadata: formalization/metadata/GrowthExpansion/formalization.yaml
+            request: sc0120261230
+          - config: formalization/comparators/GrowthSharp.json
+            metadata: formalization/metadata/GrowthSharp/formalization.yaml
+            request: sc0220261230
+          - config: formalization/comparators/GrowthRates.json
+            metadata: formalization/metadata/GrowthRates/formalization.yaml
+            request: sc0320261230
+          - config: formalization/comparators/Return.json
+            metadata: formalization/metadata/Return/formalization.yaml
+            request: sc0420261230
+          - config: formalization/comparators/TerminalFrames.json
+            metadata: formalization/metadata/TerminalFrames/formalization.yaml
+            request: sc0520261230
+          - config: formalization/comparators/TerminalQuadrature.json
+            metadata: formalization/metadata/TerminalQuadrature/formalization.yaml
+            request: sc0620261230
+          - config: formalization/comparators/TerminalReturns.json
+            metadata: formalization/metadata/TerminalReturns/formalization.yaml
+            request: sc0720261230
+          - config: formalization/comparators/PassageConnection.json
+            metadata: formalization/metadata/PassageConnection/formalization.yaml
+            request: sc0820261230
+          - config: formalization/comparators/PassageAttained.json
+            metadata: formalization/metadata/PassageAttained/formalization.yaml
+            request: sc0920261230
+          - config: formalization/comparators/PassageLimits.json
+            metadata: formalization/metadata/PassageLimits/formalization.yaml
+            request: sc1020261230
+          - config: formalization/comparators/Examples.json
+            metadata: formalization/metadata/Examples/formalization.yaml
+            request: sc1120261230
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.request }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: ${{ format('{{"project_path":"formalization","comparator_config_path":"{0}","formalization_metadata_path":"{1}","authorization_relationship":"I am a responsible author or maintainer"}}', matrix.config, matrix.metadata) }}

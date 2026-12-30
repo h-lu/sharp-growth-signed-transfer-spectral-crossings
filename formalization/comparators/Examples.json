@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.Examples",
+  "solution_module": "Groups.Examples",
+  "theorem_names": [
+    "Crossing.shearRealization",
+    "Crossing.shearEarly",
+    "Crossing.shearTwoSigns",
+    "Crossing.shearEndpoint",
+    "Crossing.pulseReturn"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

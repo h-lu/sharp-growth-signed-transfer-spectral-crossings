@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: "Sharp growth bounds and signed transfer at spectral crossings"
+  description: Exact principal Lean statements and proof source.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DS
+  - math.OC
+  msc2020:
+  - 34E15
+  - 34D05
+  - 34A30
+sources:
+- title: "Sharp growth bounds and signed transfer at spectral crossings"
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/blob/1e1fe21dcd6e6a4f086b28b734f6028be13790b1/paper/crossings.pdf
+  note: "Original paper PDF SHA-256 adf37c634e436c81b3a599153e4880e8df2f0cb2811da292563dc5b48fa486de"
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted statement transcription and proof development. Exact theorem type and axiom checks are part of the verification workflow.
+review:
+  status: Official independent verification reports are available through the CI workflow.
+  notes: Verification results are bound to the source revision in each independent CI report; registry status is separate.
+status:
+  scope: Principal targets in this configuration only; Challenge holes are deliberate, not solution assumptions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: See per-revision official CI reports.
+  main_results:
+  - declaration: Crossing.observationBound
+    file: Proofs/Observation.lean
+    sorry_count: 0
+    comparator_config: comparators/Return.json
+  - declaration: Crossing.levelBracket
+    file: Proofs/Hit.lean
+    sorry_count: 0
+    comparator_config: comparators/Return.json
+  - declaration: Crossing.levelFromExpansion
+    file: Proofs/Upper.lean
+    sorry_count: 0
+    comparator_config: comparators/Return.json
+  - declaration: Crossing.transverseHit
+    file: Proofs/Transverse.lean
+    sorry_count: 0
+    comparator_config: comparators/Return.json
+  - declaration: Crossing.higherContact
+    file: Proofs/Contact.lean
+    sorry_count: 0
+    comparator_config: comparators/Return.json
+alignment:
+  namespace: Crossing
+  statements:
+  - source: "p.6 §2.2 (2.7) 后 expansion.tex:131-151"
+    lean: Crossing.observationBound
+    module: Proofs.Observation
+    status: proved
+  - source: "p.15 命题5.1 (5.1)-(5.2) return.tex:10-38"
+    lean: Crossing.levelBracket
+    module: Proofs.Hit
+    status: proved
+  - source: "pp.6,15 命题5.1 后 return.tex:39-43, expansion.tex:131-151"
+    lean: Crossing.levelFromExpansion
+    module: Proofs.Upper
+    status: proved
+  - source: "p.15 §5.1 (5.3) return.tex:26-30,45-63"
+    lean: Crossing.transverseHit
+    module: Proofs.Transverse
+    status: proved
+  - source: "p.15 §5.1 return.tex:66-80"
+    lean: Crossing.higherContact
+    module: Proofs.Contact
+    status: proved

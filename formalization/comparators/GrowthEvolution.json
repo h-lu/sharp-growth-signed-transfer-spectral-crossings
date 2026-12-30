@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.GrowthEvolution",
+  "solution_module": "Groups.GrowthEvolution",
+  "theorem_names": [
+    "Crossing.fundamentalMatrix",
+    "Crossing.growthUpper",
+    "Crossing.growthLower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

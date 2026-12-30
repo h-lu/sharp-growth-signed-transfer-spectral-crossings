@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.TerminalQuadrature",
+  "solution_module": "Groups.TerminalQuadrature",
+  "theorem_names": [
+    "Crossing.integratedGaps",
+    "Crossing.pairQuadrature",
+    "Crossing.recoveryMargins"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

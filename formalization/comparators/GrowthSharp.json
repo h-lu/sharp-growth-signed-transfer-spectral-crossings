@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.GrowthSharp",
+  "solution_module": "Groups.GrowthSharp",
+  "theorem_names": [
+    "Crossing.sharpAdvance",
+    "Crossing.exceptionalMultiplicity",
+    "Crossing.polynomialBackground"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

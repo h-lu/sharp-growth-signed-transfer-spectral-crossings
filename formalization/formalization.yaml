@@ -1,0 +1,360 @@
+version: v0.4
+project:
+  name: "Sharp growth bounds and signed transfer at spectral crossings"
+  description: Exact principal Lean statements and proof source.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DS
+  - math.OC
+  msc2020:
+  - 34E15
+  - 34D05
+  - 34A30
+sources:
+- title: "Sharp growth bounds and signed transfer at spectral crossings"
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/blob/1e1fe21dcd6e6a4f086b28b734f6028be13790b1/paper/crossings.pdf
+  note: "Original paper PDF SHA-256 adf37c634e436c81b3a599153e4880e8df2f0cb2811da292563dc5b48fa486de"
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted statement transcription and proof development. Exact theorem type and axiom checks are part of the verification workflow.
+review:
+  status: Official independent verification reports are available through the CI workflow.
+  notes: Verification results are bound to the source revision in each independent CI report; registry status is separate.
+status:
+  scope: Principal targets in this configuration only; Challenge holes are deliberate, not solution assumptions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: See per-revision official CI reports.
+  main_results:
+  - declaration: Crossing.fundamentalMatrix
+    file: Proofs/Fundamental.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthEvolution.json
+  - declaration: Crossing.growthUpper
+    file: Proofs/Upper.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthEvolution.json
+  - declaration: Crossing.growthLower
+    file: Proofs/Lower.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthEvolution.json
+  - declaration: Crossing.expansion
+    file: Proofs/Expansion.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthExpansion.json
+  - declaration: Crossing.diskAndTruncation
+    file: Proofs/Upper.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthExpansion.json
+  - declaration: Crossing.degreeNecessary
+    file: Proofs/Degree.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthExpansion.json
+  - declaration: Crossing.sharpAdvance
+    file: Proofs/SharpAdvance.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthSharp.json
+  - declaration: Crossing.exceptionalMultiplicity
+    file: Proofs/Exceptional.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthSharp.json
+  - declaration: Crossing.polynomialBackground
+    file: Proofs/PolynomialBackground.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthSharp.json
+  - declaration: Crossing.finiteSharp
+    file: Proofs/FiniteSharp.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthRates.json
+  - declaration: Crossing.gevreySharp
+    file: Proofs/GevreySharp.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthRates.json
+  - declaration: Crossing.modulusGrowth
+    file: Proofs/Modulus.lean
+    sorry_count: 0
+    comparator_config: comparators/GrowthRates.json
+  - declaration: Crossing.observationBound
+    file: Proofs/Observation.lean
+    sorry_count: 0
+    comparator_config: comparators/Return.json
+  - declaration: Crossing.levelBracket
+    file: Proofs/Hit.lean
+    sorry_count: 0
+    comparator_config: comparators/Return.json
+  - declaration: Crossing.levelFromExpansion
+    file: Proofs/Upper.lean
+    sorry_count: 0
+    comparator_config: comparators/Return.json
+  - declaration: Crossing.transverseHit
+    file: Proofs/Transverse.lean
+    sorry_count: 0
+    comparator_config: comparators/Return.json
+  - declaration: Crossing.higherContact
+    file: Proofs/Contact.lean
+    sorry_count: 0
+    comparator_config: comparators/Return.json
+  - declaration: Crossing.exactBlocks
+    file: Proofs/ExactBlocks.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalFrames.json
+  - declaration: Crossing.projectRows
+    file: Proofs/ProjectRows.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalFrames.json
+  - declaration: Crossing.terminalRecovery
+    file: Proofs/Recovery.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalFrames.json
+  - declaration: Crossing.integratedGaps
+    file: Proofs/GapBounds.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalQuadrature.json
+  - declaration: Crossing.pairQuadrature
+    file: Proofs/Quadrature.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalQuadrature.json
+  - declaration: Crossing.recoveryMargins
+    file: Proofs/Margins.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalQuadrature.json
+  - declaration: Crossing.exactRowReturn
+    file: Proofs/ExactReturn.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalReturns.json
+  - declaration: Crossing.truncatedRowReturn
+    file: Proofs/TruncatedReturn.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalReturns.json
+  - declaration: Crossing.recoveryFromAttainment
+    file: Proofs/Attainment.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalReturns.json
+  - declaration: Crossing.weightedConnection
+    file: Proofs/ConnectionLaw.lean
+    sorry_count: 0
+    comparator_config: comparators/PassageConnection.json
+  - declaration: Crossing.passageApproximation
+    file: Proofs/PassageApproximation.lean
+    sorry_count: 0
+    comparator_config: comparators/PassageConnection.json
+  - declaration: Crossing.positiveCouplings
+    file: Proofs/PositiveCouplings.lean
+    sorry_count: 0
+    comparator_config: comparators/PassageConnection.json
+  - declaration: Crossing.attainedVolumes
+    file: Proofs/AttainedVolumes.lean
+    sorry_count: 0
+    comparator_config: comparators/PassageAttained.json
+  - declaration: Crossing.passageReturns
+    file: Proofs/PassageReturns.lean
+    sorry_count: 0
+    comparator_config: comparators/PassageAttained.json
+  - declaration: Crossing.fixedCancellation
+    file: Proofs/FixedCancellation.lean
+    sorry_count: 0
+    comparator_config: comparators/PassageLimits.json
+  - declaration: Crossing.manyGroups
+    file: Proofs/ManyGroups.lean
+    sorry_count: 0
+    comparator_config: comparators/PassageLimits.json
+  - declaration: Crossing.fixedDriftLimits
+    file: Proofs/FixedDriftLimits.lean
+    sorry_count: 0
+    comparator_config: comparators/PassageLimits.json
+  - declaration: Crossing.shearRealization
+    file: Proofs/ShearProfile.lean
+    sorry_count: 0
+    comparator_config: comparators/Examples.json
+  - declaration: Crossing.shearEarly
+    file: Proofs/Early.lean
+    sorry_count: 0
+    comparator_config: comparators/Examples.json
+  - declaration: Crossing.shearTwoSigns
+    file: Proofs/Signs.lean
+    sorry_count: 0
+    comparator_config: comparators/Examples.json
+  - declaration: Crossing.shearEndpoint
+    file: Proofs/Endpoint.lean
+    sorry_count: 0
+    comparator_config: comparators/Examples.json
+  - declaration: Crossing.pulseReturn
+    file: Proofs/PulseEffect.lean
+    sorry_count: 0
+    comparator_config: comparators/Examples.json
+alignment:
+  namespace: Crossing
+  statements:
+  - source: "pp.1,4 (1.1) introduction.tex:14-20,266-275"
+    lean: Crossing.fundamentalMatrix
+    module: Proofs.Fundamental
+    status: proved
+  - source: "pp.1-2 定理1.1 (1.1)-(1.6) introduction.tex:14-63"
+    lean: Crossing.growthUpper
+    module: Proofs.Upper
+    status: proved
+  - source: "pp.2,11-13 定理1.1、4.1 introduction.tex:62-72, rates.tex:15-34,151-176"
+    lean: Crossing.growthLower
+    module: Proofs.Lower
+    status: proved
+  - source: "p.5 构造2.1 (2.1)-(2.2) expansion.tex:9-41"
+    lean: Crossing.expansion
+    module: Proofs.Expansion
+    status: proved
+  - source: "p.5 定理2.2、推论2.3 (2.3)-(2.6) expansion.tex:48-95"
+    lean: Crossing.diskAndTruncation
+    module: Proofs.Upper
+    status: proved
+  - source: "p.6 命题2.4 expansion.tex:110-129"
+    lean: Crossing.degreeNecessary
+    module: Proofs.Degree
+    status: proved
+  - source: "pp.11-13 定理4.1 (4.1)-(4.3) rates.tex:15-34,151-176"
+    lean: Crossing.sharpAdvance
+    module: Proofs.SharpAdvance
+    status: proved
+  - source: "pp.13-14 命题4.2 rates.tex:182-189"
+    lean: Crossing.exceptionalMultiplicity
+    module: Proofs.Exceptional
+    status: proved
+  - source: "p.14 定理4.3 (4.5)-(4.6) rates.tex:212-237"
+    lean: Crossing.polynomialBackground
+    module: Proofs.PolynomialBackground
+    status: proved
+  - source: "pp.14-15 推论4.4 (4.7) rates.tex:246-291"
+    lean: Crossing.finiteSharp
+    module: Proofs.FiniteSharp
+    status: proved
+  - source: "pp.14-15 推论4.4 (4.8) rates.tex:246-291"
+    lean: Crossing.gevreySharp
+    module: Proofs.GevreySharp
+    status: proved
+  - source: "p.11 §3.4 末 proof.tex:368-375"
+    lean: Crossing.modulusGrowth
+    module: Proofs.Modulus
+    status: proved
+  - source: "p.6 §2.2 (2.7) 后 expansion.tex:131-151"
+    lean: Crossing.observationBound
+    module: Proofs.Observation
+    status: proved
+  - source: "p.15 命题5.1 (5.1)-(5.2) return.tex:10-38"
+    lean: Crossing.levelBracket
+    module: Proofs.Hit
+    status: proved
+  - source: "pp.6,15 命题5.1 后 return.tex:39-43, expansion.tex:131-151"
+    lean: Crossing.levelFromExpansion
+    module: Proofs.Upper
+    status: proved
+  - source: "p.15 §5.1 (5.3) return.tex:26-30,45-63"
+    lean: Crossing.transverseHit
+    module: Proofs.Transverse
+    status: proved
+  - source: "p.15 §5.1 return.tex:66-80"
+    lean: Crossing.higherContact
+    module: Proofs.Contact
+    status: proved
+  - source: "pp.16-17 引理5.2 (5.4)-(5.8),(5.11) return.tex:90-124,167-179,208-216"
+    lean: Crossing.exactBlocks
+    module: Proofs.ExactBlocks
+    status: proved
+  - source: "p.17 构造5.3 (5.9)-(5.11) return.tex:182-212"
+    lean: Crossing.projectRows
+    module: Proofs.ProjectRows
+    status: proved
+  - source: "pp.17-20 定理6.1 (6.1)-(6.6) recovery.tex:18-86"
+    lean: Crossing.terminalRecovery
+    module: Proofs.Recovery
+    status: proved
+  - source: "pp.20-21 推论6.2 (6.12) recovery.tex:214-225,249-272"
+    lean: Crossing.integratedGaps
+    module: Proofs.GapBounds
+    status: proved
+  - source: "pp.20-21 推论6.2 (6.13)-(6.15) recovery.tex:221-248,274-295"
+    lean: Crossing.pairQuadrature
+    module: Proofs.Quadrature
+    status: proved
+  - source: "p.21 §6.2 (6.17) recovery.tex:298-311,332-349"
+    lean: Crossing.recoveryMargins
+    module: Proofs.Margins
+    status: proved
+  - source: "p.21 §6.2 (6.16) recovery.tex:317-330"
+    lean: Crossing.exactRowReturn
+    module: Proofs.ExactReturn
+    status: proved
+  - source: "p.21 §6.2 (6.16) 后 recovery.tex:351-379"
+    lean: Crossing.truncatedRowReturn
+    module: Proofs.TruncatedReturn
+    status: proved
+  - source: "pp.2-3,21 §1.1、§6.2 introduction.tex:122-145, recovery.tex:312-315"
+    lean: Crossing.recoveryFromAttainment
+    module: Proofs.Attainment
+    status: proved
+  - source: "pp.23-24 命题7.1 (7.1)-(7.4) mergers.tex:12-61"
+    lean: Crossing.weightedConnection
+    module: Proofs.ConnectionLaw
+    status: proved
+  - source: "pp.24-25 定理7.2 (7.5)-(7.7) mergers.tex:109-151,164-177"
+    lean: Crossing.passageApproximation
+    module: Proofs.PassageApproximation
+    status: proved
+  - source: "p.25 定理7.2 后半 mergers.tex:153-162,179-206"
+    lean: Crossing.positiveCouplings
+    module: Proofs.PositiveCouplings
+    status: proved
+  - source: "pp.26-27 推论7.3 (7.8)-(7.9) mergers.tex:235-270,284-295"
+    lean: Crossing.attainedVolumes
+    module: Proofs.AttainedVolumes
+    status: proved
+  - source: "pp.26-27 推论7.3 mergers.tex:258-270,308-331"
+    lean: Crossing.passageReturns
+    module: Proofs.PassageReturns
+    status: proved
+  - source: "pp.27-28 定理7.4 (7.10)-(7.11) mergers.tex:333-405"
+    lean: Crossing.fixedCancellation
+    module: Proofs.FixedCancellation
+    status: proved
+  - source: "pp.27-28 (7.12)-(7.13) mergers.tex:378-384,412-428"
+    lean: Crossing.manyGroups
+    module: Proofs.ManyGroups
+    status: proved
+  - source: "pp.26-27 推论7.3 mergers.tex:235-269,325-328"
+    lean: Crossing.fixedDriftLimits
+    module: Proofs.FixedDriftLimits
+    status: proved
+  - source: "p.22 例6.3 (6.18) recovery.tex:381-408"
+    lean: Crossing.shearRealization
+    module: Proofs.ShearProfile
+    status: proved
+  - source: "p.22 例6.3 recovery.tex:410-415"
+    lean: Crossing.shearEarly
+    module: Proofs.Early
+    status: proved
+  - source: "p.22 例6.3 recovery.tex:417-429"
+    lean: Crossing.shearTwoSigns
+    module: Proofs.Signs
+    status: proved
+  - source: "p.22 例6.3 recovery.tex:431-447"
+    lean: Crossing.shearEndpoint
+    module: Proofs.Endpoint
+    status: proved
+  - source: "pp.22-23 例6.4 (6.19) recovery.tex:454-512"
+    lean: Crossing.pulseReturn
+    module: Proofs.PulseEffect
+    status: proved

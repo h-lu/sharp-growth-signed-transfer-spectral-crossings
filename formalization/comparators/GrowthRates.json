@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.GrowthRates",
+  "solution_module": "Groups.GrowthRates",
+  "theorem_names": [
+    "Crossing.finiteSharp",
+    "Crossing.gevreySharp",
+    "Crossing.modulusGrowth"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

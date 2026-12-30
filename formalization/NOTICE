@@ -1,0 +1,20 @@
+Original Lean formalization: Haibo Lu, Shanghai Institute of Technology.
+AI-assisted formalization. Original Lean code is released under Apache-2.0.
+The existing manuscript remains CC BY 4.0; dependencies and adapted third-party
+code retain their respective licensing and attribution.
+
+Third-party code adapted from OpenAI Math, commit
+231fff3d84657fd4e36282e32c099d048bbe6b68, Apache-2.0:
+https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68
+
+Proofs/Vendor/CauchyBinet.lean includes the first three results from
+lean/OAI/Probability/SpanningForest/CauchyBinet.lean (lines 2–43), with module,
+import and namespace modifications described in that file.
+Proofs/Vendor/SignElimination includes adapted portions of
+lean/OAI/Analysis/SymmetricDomains. Original paths, Git blob IDs and source
+SHA-256 hashes are recorded in licenses/SignElimination.tsv. The port uses
+Lean module syntax and local imports, omits unrelated geometry, and adapts
+proof calls to the pinned Lean and Mathlib releases. The retained license is
+licenses/OpenAI-Math-APACHE-2.0.txt.
+
+Lean and Mathlib are external Apache-2.0 dependencies pinned by the lockfile.

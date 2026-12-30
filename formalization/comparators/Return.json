@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Review.Return",
+  "solution_module": "Groups.Return",
+  "theorem_names": [
+    "Crossing.observationBound",
+    "Crossing.levelBracket",
+    "Crossing.levelFromExpansion",
+    "Crossing.transverseHit",
+    "Crossing.higherContact"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

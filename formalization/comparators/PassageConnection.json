@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.PassageConnection",
+  "solution_module": "Groups.PassageConnection",
+  "theorem_names": [
+    "Crossing.weightedConnection",
+    "Crossing.passageApproximation",
+    "Crossing.positiveCouplings"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,40 @@
+declaration	group	paper source	proof owner and line
+Crossing.fundamentalMatrix	GrowthEvolution	pp.1,4 (1.1) introduction.tex:14-20,266-275	Proofs/Fundamental.lean:53
+Crossing.growthUpper	GrowthEvolution	pp.1-2 定理1.1 (1.1)-(1.6) introduction.tex:14-63	Proofs/Upper.lean:12
+Crossing.growthLower	GrowthEvolution	pp.2,11-13 定理1.1、4.1 introduction.tex:62-72, rates.tex:15-34,151-176	Proofs/Lower.lean:100
+Crossing.expansion	GrowthExpansion	p.5 构造2.1 (2.1)-(2.2) expansion.tex:9-41	Proofs/Expansion.lean:73
+Crossing.diskAndTruncation	GrowthExpansion	p.5 定理2.2、推论2.3 (2.3)-(2.6) expansion.tex:48-95	Proofs/Upper.lean:19
+Crossing.degreeNecessary	GrowthExpansion	p.6 命题2.4 expansion.tex:110-129	Proofs/Degree.lean:102
+Crossing.sharpAdvance	GrowthSharp	pp.11-13 定理4.1 (4.1)-(4.3) rates.tex:15-34,151-176	Proofs/SharpAdvance.lean:91
+Crossing.exceptionalMultiplicity	GrowthSharp	pp.13-14 命题4.2 rates.tex:182-189	Proofs/Exceptional.lean:119
+Crossing.polynomialBackground	GrowthSharp	p.14 定理4.3 (4.5)-(4.6) rates.tex:212-237	Proofs/PolynomialBackground.lean:16
+Crossing.finiteSharp	GrowthRates	pp.14-15 推论4.4 (4.7) rates.tex:246-291	Proofs/FiniteSharp.lean:17
+Crossing.gevreySharp	GrowthRates	pp.14-15 推论4.4 (4.8) rates.tex:246-291	Proofs/GevreySharp.lean:17
+Crossing.modulusGrowth	GrowthRates	p.11 §3.4 末 proof.tex:368-375	Proofs/Modulus.lean:15
+Crossing.observationBound	Return	p.6 §2.2 (2.7) 后 expansion.tex:131-151	Proofs/Observation.lean:37
+Crossing.levelBracket	Return	p.15 命题5.1 (5.1)-(5.2) return.tex:10-38	Proofs/Hit.lean:102
+Crossing.levelFromExpansion	Return	pp.6,15 命题5.1 后 return.tex:39-43, expansion.tex:131-151	Proofs/Upper.lean:31
+Crossing.transverseHit	Return	p.15 §5.1 (5.3) return.tex:26-30,45-63	Proofs/Transverse.lean:77
+Crossing.higherContact	Return	p.15 §5.1 return.tex:66-80	Proofs/Contact.lean:54
+Crossing.exactBlocks	TerminalFrames	pp.16-17 引理5.2 (5.4)-(5.8),(5.11) return.tex:90-124,167-179,208-216	Proofs/ExactBlocks.lean:57
+Crossing.projectRows	TerminalFrames	p.17 构造5.3 (5.9)-(5.11) return.tex:182-212	Proofs/ProjectRows.lean:62
+Crossing.terminalRecovery	TerminalFrames	pp.17-20 定理6.1 (6.1)-(6.6) recovery.tex:18-86	Proofs/Recovery.lean:23
+Crossing.integratedGaps	TerminalQuadrature	pp.20-21 推论6.2 (6.12) recovery.tex:214-225,249-272	Proofs/GapBounds.lean:126
+Crossing.pairQuadrature	TerminalQuadrature	pp.20-21 推论6.2 (6.13)-(6.15) recovery.tex:221-248,274-295	Proofs/Quadrature.lean:22
+Crossing.recoveryMargins	TerminalQuadrature	p.21 §6.2 (6.17) recovery.tex:298-311,332-349	Proofs/Margins.lean:20
+Crossing.exactRowReturn	TerminalReturns	p.21 §6.2 (6.16) recovery.tex:317-330	Proofs/ExactReturn.lean:61
+Crossing.truncatedRowReturn	TerminalReturns	p.21 §6.2 (6.16) 后 recovery.tex:351-379	Proofs/TruncatedReturn.lean:24
+Crossing.recoveryFromAttainment	TerminalReturns	pp.2-3,21 §1.1、§6.2 introduction.tex:122-145, recovery.tex:312-315	Proofs/Attainment.lean:18
+Crossing.weightedConnection	PassageConnection	pp.23-24 命题7.1 (7.1)-(7.4) mergers.tex:12-61	Proofs/ConnectionLaw.lean:31
+Crossing.passageApproximation	PassageConnection	pp.24-25 定理7.2 (7.5)-(7.7) mergers.tex:109-151,164-177	Proofs/PassageApproximation.lean:13
+Crossing.positiveCouplings	PassageConnection	p.25 定理7.2 后半 mergers.tex:153-162,179-206	Proofs/PositiveCouplings.lean:17
+Crossing.attainedVolumes	PassageAttained	pp.26-27 推论7.3 (7.8)-(7.9) mergers.tex:235-270,284-295	Proofs/AttainedVolumes.lean:18
+Crossing.passageReturns	PassageAttained	pp.26-27 推论7.3 mergers.tex:258-270,308-331	Proofs/PassageReturns.lean:17
+Crossing.fixedCancellation	PassageLimits	pp.27-28 定理7.4 (7.10)-(7.11) mergers.tex:333-405	Proofs/FixedCancellation.lean:17
+Crossing.manyGroups	PassageLimits	pp.27-28 (7.12)-(7.13) mergers.tex:378-384,412-428	Proofs/ManyGroups.lean:17
+Crossing.fixedDriftLimits	PassageLimits	pp.26-27 推论7.3 mergers.tex:235-269,325-328	Proofs/FixedDriftLimits.lean:17
+Crossing.shearRealization	Examples	p.22 例6.3 (6.18) recovery.tex:381-408	Proofs/ShearProfile.lean:248
+Crossing.shearEarly	Examples	p.22 例6.3 recovery.tex:410-415	Proofs/Early.lean:117
+Crossing.shearTwoSigns	Examples	p.22 例6.3 recovery.tex:417-429	Proofs/Signs.lean:92
+Crossing.shearEndpoint	Examples	p.22 例6.3 recovery.tex:431-447	Proofs/Endpoint.lean:87
+Crossing.pulseReturn	Examples	pp.22-23 例6.4 (6.19) recovery.tex:454-512	Proofs/PulseEffect.lean:97

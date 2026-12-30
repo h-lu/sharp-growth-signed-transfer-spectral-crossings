@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.PassageLimits",
+  "solution_module": "Groups.PassageLimits",
+  "theorem_names": [
+    "Crossing.fixedCancellation",
+    "Crossing.manyGroups",
+    "Crossing.fixedDriftLimits"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

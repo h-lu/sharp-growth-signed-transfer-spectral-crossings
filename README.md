@@ -85,6 +85,12 @@ cmp /tmp/crossings-affected.txt evidence/affected.txt
 
 The reference build uses pdfTeX 1.40.28 / TeX Live 2025, three passes with shell escape disabled, and a fixed source date. Other TeX versions may reflow or change PDF bytes. The preserved optional row-projection example requires SymPy. The original scientific source and paper bytes are identical to the final manuscript.
 
+## Lean formalization
+
+[![Lean formal verification](https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/actions/workflows/lean.yml)
+
+[Formalization](formalization/README.md) contains 39 principal theorem statements and their Lean proof source. See [the exact target list and paper-to-proof map](formalization/STATEMENT-MAP.tsv) and the 12-group [official independent CI workflow](.github/workflows/lean.yml) for the scope and reproduction details.
+
 ## AI use and licensing
 
 OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.

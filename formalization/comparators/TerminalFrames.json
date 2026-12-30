@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Review.TerminalFrames",
+  "solution_module": "Groups.TerminalFrames",
+  "theorem_names": [
+    "Crossing.exactBlocks",
+    "Crossing.projectRows",
+    "Crossing.terminalRecovery"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

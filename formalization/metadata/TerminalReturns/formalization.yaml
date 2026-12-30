@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: "Sharp growth bounds and signed transfer at spectral crossings"
+  description: Exact principal Lean statements and proof source.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DS
+  - math.OC
+  msc2020:
+  - 34E15
+  - 34D05
+  - 34A30
+sources:
+- title: "Sharp growth bounds and signed transfer at spectral crossings"
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/blob/1e1fe21dcd6e6a4f086b28b734f6028be13790b1/paper/crossings.pdf
+  note: "Original paper PDF SHA-256 adf37c634e436c81b3a599153e4880e8df2f0cb2811da292563dc5b48fa486de"
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted statement transcription and proof development. Exact theorem type and axiom checks are part of the verification workflow.
+review:
+  status: Official independent verification reports are available through the CI workflow.
+  notes: Verification results are bound to the source revision in each independent CI report; registry status is separate.
+status:
+  scope: Principal targets in this configuration only; Challenge holes are deliberate, not solution assumptions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: See per-revision official CI reports.
+  main_results:
+  - declaration: Crossing.exactRowReturn
+    file: Proofs/ExactReturn.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalReturns.json
+  - declaration: Crossing.truncatedRowReturn
+    file: Proofs/TruncatedReturn.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalReturns.json
+  - declaration: Crossing.recoveryFromAttainment
+    file: Proofs/Attainment.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalReturns.json
+alignment:
+  namespace: Crossing
+  statements:
+  - source: "p.21 §6.2 (6.16) recovery.tex:317-330"
+    lean: Crossing.exactRowReturn
+    module: Proofs.ExactReturn
+    status: proved
+  - source: "p.21 §6.2 (6.16) 后 recovery.tex:351-379"
+    lean: Crossing.truncatedRowReturn
+    module: Proofs.TruncatedReturn
+    status: proved
+  - source: "pp.2-3,21 §1.1、§6.2 introduction.tex:122-145, recovery.tex:312-315"
+    lean: Crossing.recoveryFromAttainment
+    module: Proofs.Attainment
+    status: proved

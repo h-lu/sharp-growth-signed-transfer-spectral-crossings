@@ -1,0 +1,72 @@
+version: v0.4
+project:
+  name: "Sharp growth bounds and signed transfer at spectral crossings"
+  description: Exact principal Lean statements and proof source.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DS
+  - math.OC
+  msc2020:
+  - 34E15
+  - 34D05
+  - 34A30
+sources:
+- title: "Sharp growth bounds and signed transfer at spectral crossings"
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/blob/1e1fe21dcd6e6a4f086b28b734f6028be13790b1/paper/crossings.pdf
+  note: "Original paper PDF SHA-256 adf37c634e436c81b3a599153e4880e8df2f0cb2811da292563dc5b48fa486de"
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted statement transcription and proof development. Exact theorem type and axiom checks are part of the verification workflow.
+review:
+  status: Official independent verification reports are available through the CI workflow.
+  notes: Verification results are bound to the source revision in each independent CI report; registry status is separate.
+status:
+  scope: Principal targets in this configuration only; Challenge holes are deliberate, not solution assumptions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: See per-revision official CI reports.
+  main_results:
+  - declaration: Crossing.integratedGaps
+    file: Proofs/GapBounds.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalQuadrature.json
+  - declaration: Crossing.pairQuadrature
+    file: Proofs/Quadrature.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalQuadrature.json
+  - declaration: Crossing.recoveryMargins
+    file: Proofs/Margins.lean
+    sorry_count: 0
+    comparator_config: comparators/TerminalQuadrature.json
+alignment:
+  namespace: Crossing
+  statements:
+  - source: "pp.20-21 推论6.2 (6.12) recovery.tex:214-225,249-272"
+    lean: Crossing.integratedGaps
+    module: Proofs.GapBounds
+    status: proved
+  - source: "pp.20-21 推论6.2 (6.13)-(6.15) recovery.tex:221-248,274-295"
+    lean: Crossing.pairQuadrature
+    module: Proofs.Quadrature
+    status: proved
+  - source: "p.21 §6.2 (6.17) recovery.tex:298-311,332-349"
+    lean: Crossing.recoveryMargins
+    module: Proofs.Margins
+    status: proved

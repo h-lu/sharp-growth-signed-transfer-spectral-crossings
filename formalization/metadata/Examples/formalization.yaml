@@ -1,0 +1,88 @@
+version: v0.4
+project:
+  name: "Sharp growth bounds and signed transfer at spectral crossings"
+  description: Exact principal Lean statements and proof source.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.DS
+  - math.OC
+  msc2020:
+  - 34E15
+  - 34D05
+  - 34A30
+sources:
+- title: "Sharp growth bounds and signed transfer at spectral crossings"
+  authors:
+  - Haibo Lu
+  type: paper
+  relationship: formalizes
+  license: CC-BY-4.0
+  location: https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/blob/1e1fe21dcd6e6a4f086b28b734f6028be13790b1/paper/crossings.pdf
+  note: "Original paper PDF SHA-256 adf37c634e436c81b3a599153e4880e8df2f0cb2811da292563dc5b48fa486de"
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted statement transcription and proof development. Exact theorem type and axiom checks are part of the verification workflow.
+review:
+  status: Official independent verification reports are available through the CI workflow.
+  notes: Verification results are bound to the source revision in each independent CI report; registry status is separate.
+status:
+  scope: Principal targets in this configuration only; Challenge holes are deliberate, not solution assumptions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  notes: See per-revision official CI reports.
+  main_results:
+  - declaration: Crossing.shearRealization
+    file: Proofs/ShearProfile.lean
+    sorry_count: 0
+    comparator_config: comparators/Examples.json
+  - declaration: Crossing.shearEarly
+    file: Proofs/Early.lean
+    sorry_count: 0
+    comparator_config: comparators/Examples.json
+  - declaration: Crossing.shearTwoSigns
+    file: Proofs/Signs.lean
+    sorry_count: 0
+    comparator_config: comparators/Examples.json
+  - declaration: Crossing.shearEndpoint
+    file: Proofs/Endpoint.lean
+    sorry_count: 0
+    comparator_config: comparators/Examples.json
+  - declaration: Crossing.pulseReturn
+    file: Proofs/PulseEffect.lean
+    sorry_count: 0
+    comparator_config: comparators/Examples.json
+alignment:
+  namespace: Crossing
+  statements:
+  - source: "p.22 例6.3 (6.18) recovery.tex:381-408"
+    lean: Crossing.shearRealization
+    module: Proofs.ShearProfile
+    status: proved
+  - source: "p.22 例6.3 recovery.tex:410-415"
+    lean: Crossing.shearEarly
+    module: Proofs.Early
+    status: proved
+  - source: "p.22 例6.3 recovery.tex:417-429"
+    lean: Crossing.shearTwoSigns
+    module: Proofs.Signs
+    status: proved
+  - source: "p.22 例6.3 recovery.tex:431-447"
+    lean: Crossing.shearEndpoint
+    module: Proofs.Endpoint
+    status: proved
+  - source: "pp.22-23 例6.4 (6.19) recovery.tex:454-512"
+    lean: Crossing.pulseReturn
+    module: Proofs.PulseEffect
+    status: proved

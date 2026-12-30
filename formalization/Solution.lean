@@ -1,0 +1,60 @@
+module
+
+public import Crossing.Recovery
+public import Crossing.Cancellation
+public import Crossing.Examples
+public import Crossing.Limits
+public import Proofs.Observation
+public import Proofs.PassageApproximation
+public import Proofs.PositiveCouplings
+public import Proofs.PassageReturns
+public import Proofs.AttainedVolumes
+public import Proofs.FixedCancellation
+public import Proofs.ConnectionLaw
+public import Proofs.Fundamental
+public import Proofs.Contact
+public import Proofs.Transverse
+public import Proofs.ProjectRows
+public import Proofs.Liouville
+public import Proofs.Spectrum
+public import Proofs.Projection
+public import Proofs.RescaleTail
+public import Proofs.ReplaceEstimates
+public import Proofs.TwoCuts
+public import Proofs.Resolvent
+public import Proofs.Exterior
+public import Proofs.Singular
+public import Proofs.One
+public import Proofs.Frame
+public import Proofs.FrameSpectrum
+public import Proofs.Real
+public import Proofs.Relative
+public import Proofs.ShearProfile
+public import Proofs.Signs
+public import Proofs.Early
+public import Proofs.Endpoint
+public import Proofs.Modulus
+public import Proofs.Truncate
+public import Proofs.Upper
+public import Proofs.Exceptional
+public import Proofs.SharpAdvance
+public import Proofs.SimpleExamples
+public import Proofs.Lower
+public import Proofs.PulseEffect
+public import Proofs.GapBounds
+public import Proofs.ExactBlocks
+public import Proofs.Recovery
+public import Proofs.Margins
+public import Proofs.Attainment
+public import Proofs.Quadrature
+public import Proofs.ExactReturn
+public import Proofs.TruncatedReturn
+public import Proofs.Variation
+public import Proofs.Expansion
+public import Proofs.Degree
+public import Proofs.PolynomialBackground
+public import Proofs.FiniteSharp
+public import Proofs.GevreySharp
+
+/-! Proof entry point. Only closed results are imported here.
+See proof-evidence/targets.tsv for the frozen target inventory. -/

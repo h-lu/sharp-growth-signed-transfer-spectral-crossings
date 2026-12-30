@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Review.PassageAttained",
+  "solution_module": "Groups.PassageAttained",
+  "theorem_names": [
+    "Crossing.attainedVolumes",
+    "Crossing.passageReturns"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
