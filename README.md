@@ -1,5 +1,9 @@
 # Sharp growth bounds and signed transfer at spectral crossings
 
+[![Lean formal verification](https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/actions/runs/52653183366)
+
+**Formalization scope:** 39 selected theorem and proof targets, covering growth bounds, signed transfer, connection and recovery margins and the exact entries in [STATEMENT-MAP.tsv](formalization/STATEMENT-MAP.tsv), passed official verification. [official run](https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/actions/runs/52653183366).
+
 **Haibo Lu** · Shanghai Institute of Technology
 
 [Read the paper (31 pages)](paper/crossings.pdf) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25721392) · [Hexagon preprint](https://hexagonmath.org/2612.10487v1) · [LaTeX source](paper/crossings.tex) · [Reproduction programs](reproduce/)
@@ -87,7 +91,7 @@ The reference build uses pdfTeX 1.40.28 / TeX Live 2025, three passes with shell
 
 ## Lean formalization
 
-[![Lean formal verification](https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/sharp-growth-signed-transfer-spectral-crossings/actions/workflows/lean.yml)
+
 
 [Formalization](formalization/README.md) contains 39 principal theorem statements and their Lean proof source. See [the exact target list and paper-to-proof map](formalization/STATEMENT-MAP.tsv) and the 12-group [official independent CI workflow](.github/workflows/lean.yml) for the scope and reproduction details.
 
